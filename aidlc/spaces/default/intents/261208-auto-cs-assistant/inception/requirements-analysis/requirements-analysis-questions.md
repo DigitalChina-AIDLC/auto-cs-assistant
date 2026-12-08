@@ -20,7 +20,7 @@ A. All correct
 B. Some need changing (say which and how)
 X. Other (please specify)
 
-[Answer]:
+[Answer]: A
 
 ## Q2. [产品] 保养测算和售后预约两套扩展功能，这次是否一起实现？
 
@@ -31,7 +31,7 @@ B. 先只实现核心 20 例（红线、分诊、自助指导、转人工、救�
 C. 实现核心加保养测算，售后预约留到后续
 X. Other (please specify)
 
-[Answer]:
+[Answer]: B
 
 ## Q3. [产品] 交付的“对话入口”做成什么形态？
 
@@ -42,7 +42,7 @@ B. A 的全部内容，再加一个简单网页聊天演示页（可切换登录
 C. 只做命令行评测器，不单独暴露对话 API
 X. Other (please specify)
 
-[Answer]:
+[Answer]: B
 
 ## Q4. [开发] 后端和 Agent 用什么语言实现？
 
@@ -53,7 +53,7 @@ B. TypeScript / Node.js
 C. Java
 X. Other (please specify)
 
-[Answer]:
+[Answer]: A
 
 ## Q5. [运维] 部署在哪个 AWS 区域？
 
@@ -65,4 +65,4 @@ C. AWS 海外区域（例如东京 ap-northeast-1 或新加坡 ap-southeast-1）
 D. 本次先只在本地用合成夹具跑通，区域留到基础设施设计时再定
 X. Other (please specify)
 
-[Answer]:
+[Answer]: X. us-east-1

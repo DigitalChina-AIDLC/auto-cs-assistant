@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/autocs.egg-info/PKG-INFO
+src/autocs.egg-info/SOURCES.txt
+src/autocs.egg-info/dependency_links.txt
+src/autocs.egg-info/requires.txt
+src/autocs.egg-info/top_level.txt
+src/autocs_rules/__init__.py
+src/autocs_rules/py.typed

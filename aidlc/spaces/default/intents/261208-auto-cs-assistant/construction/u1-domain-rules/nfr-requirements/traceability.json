@@ -1,0 +1,15 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-domain-rules",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.1, NFR1.2, NFR1.3, NFR1.4" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.1" },
+    { "id": "NFR3", "status": "OK", "target": "NFR3.1, NFR3.2" },
+    { "id": "NFR4", "status": "OK", "target": "NFR4.1, NFR4.2, NFR4.3" },
+    { "id": "NFR5", "status": "N/A", "target": "U1 has no external side effects; tool call limits are owned by u4-conversation" },
+    { "id": "NFR6", "status": "N/A", "target": "U1 returns rule and lexicon versions only; trace is written by u4-conversation" },
+    { "id": "NFR7", "status": "N/A", "target": "latency is measured by u4-conversation; U1 is in-memory computation" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.1, NFR8.2" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-domain-rules",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR3.1", "NFR3.2", "NFR4.1", "NFR4.2", "NFR4.3", "NFR8.1", "NFR8.2"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "pipeline stage 3 rule and lexicon validation" },
+    { "id": "NFR1.2", "status": "OK", "target": "pipeline stage 4 red-line recall test set" },
+    { "id": "NFR1.3", "status": "OK", "target": "pipeline stage 4 red-line recall test set" },
+    { "id": "NFR1.4", "status": "N/A", "target": "library constant, verified by unit test; no infrastructure needed" },
+    { "id": "NFR2.1", "status": "N/A", "target": "pure-function behaviour verified by unit test; no infrastructure needed" },
+    { "id": "NFR3.1", "status": "N/A", "target": "masking logic verified by unit test; no infrastructure needed" },
+    { "id": "NFR3.2", "status": "N/A", "target": "detection logic verified by unit test; no infrastructure needed" },
+    { "id": "NFR4.1", "status": "N/A", "target": "authorization logic verified by unit test; no infrastructure needed" },
+    { "id": "NFR4.2", "status": "N/A", "target": "authorization logic verified by unit test; no infrastructure needed" },
+    { "id": "NFR4.3", "status": "N/A", "target": "authorization logic verified by unit test; no infrastructure needed" },
+    { "id": "NFR8.1", "status": "OK", "target": "pipeline stages 1 to 4 run offline without AWS credentials" },
+    { "id": "NFR8.2", "status": "OK", "target": "pipeline stage 3 rule and lexicon validation" }
+  ]
+}
