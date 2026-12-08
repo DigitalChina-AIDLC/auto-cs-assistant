@@ -1,0 +1,9 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-knowledge",
+  "upstream_ids": ["FR5.1", "FR10.1"],
+  "coverage": [
+    { "id": "FR5.1", "status": "OK", "target": "BR2.1, BR2.2, BR2.3, BR2.4" },
+    { "id": "FR10.1", "status": "OK", "target": "BR1.1, BR1.2, BR1.3, BR1.4, BR1.5" }
+  ]
+}

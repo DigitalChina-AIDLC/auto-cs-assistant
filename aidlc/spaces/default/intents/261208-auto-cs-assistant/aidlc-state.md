@@ -61,6 +61,17 @@
 
 
 
+- **Construction Verification Command**: python -m pytest -q
+
+
+
+
+
+
+
+
+
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -121,7 +132,7 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-08T05:40:10Z
+- **Last Updated**: 2026-12-08T05:53:52Z
 
 - **Construction Autonomy Mode**: autonomous
 
