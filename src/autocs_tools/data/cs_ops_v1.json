@@ -1,0 +1,236 @@
+{
+  "fixture_id": "CS-OPS-V1",
+  "dataset_status": "synthetic_training_only",
+  "now": "2026-12-03T08:30:00+08:00",
+  "actors": [
+    {
+      "id": "OW-A1",
+      "role": "owner",
+      "tenant": "A"
+    },
+    {
+      "id": "OW-A2",
+      "role": "owner",
+      "tenant": "A"
+    },
+    {
+      "id": "CS-A",
+      "role": "agent",
+      "tenant": "A"
+    },
+    {
+      "id": "SA-A",
+      "role": "advisor",
+      "tenant": "A"
+    },
+    {
+      "id": "OW-B1",
+      "role": "owner",
+      "tenant": "B"
+    }
+  ],
+  "vehicles": [
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A01",
+      "owner_id": "OW-A1",
+      "model": "XX 轿车",
+      "model_year": 2021,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****5678",
+      "warranty_status": "整车质保期外，三电不适用",
+      "odometer_km": 58200,
+      "last_service_on": "2025-12-20",
+      "last_service_km": 50100,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.3,
+      "status": {
+        "battery_12v_v": 11.1,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.3,
+          "FR": 2.3,
+          "RL": 2.3,
+          "RR": 2.3
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      }
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A02",
+      "owner_id": "OW-A1",
+      "model": "XX 纯电SUV 长续航版",
+      "model_year": 2023,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****9012",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 41000,
+      "last_service_on": "2024-11-30",
+      "last_service_km": 21500,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 12.6,
+        "soc_pct": 62,
+        "tire_bar": {
+          "FL": 2.4,
+          "FR": 2.4,
+          "RL": 1.6,
+          "RR": 2.4
+        },
+        "active_lamps": [
+          "TPMS"
+        ],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      }
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A04",
+      "owner_id": "OW-A1",
+      "model": "XX SUV",
+      "model_year": 2022,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****3456",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 36800,
+      "last_service_on": null,
+      "last_service_km": null,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 12.5,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.4,
+          "FR": 2.4,
+          "RL": 2.4,
+          "RR": 2.4
+        },
+        "active_lamps": [
+          "MIL"
+        ],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      }
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A03",
+      "owner_id": "OW-A2",
+      "model": "XX MPV",
+      "model_year": 2022,
+      "powertrain": "HEV",
+      "transmission": "e-CVT",
+      "vin_masked": "****7788",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 52300,
+      "last_service_on": "2026-06-18",
+      "last_service_km": 45200,
+      "telemetry_consent": false,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.5,
+      "status": null
+    },
+    {
+      "tenant": "B",
+      "vehicle_ref": "V-B01",
+      "owner_id": "OW-B1",
+      "model": "YY 轿车",
+      "model_year": 2024,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****2468",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 12000,
+      "last_service_on": "2025-09-01",
+      "last_service_km": 2000,
+      "telemetry_consent": true,
+      "home_store": "S-ZH-01",
+      "recommended_tire_bar": 2.5,
+      "status": {
+        "battery_12v_v": 12.7,
+        "soc_pct": 80,
+        "tire_bar": {
+          "FL": 2.5,
+          "FR": 2.5,
+          "RL": 2.5,
+          "RR": 2.5
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:20:00+08:00"
+      }
+    }
+  ],
+  "stores": [
+    {
+      "store_id": "S-PD-01",
+      "tenant": "A",
+      "name": "浦东服务中心"
+    },
+    {
+      "store_id": "S-ZH-01",
+      "tenant": "B",
+      "name": "珠海服务中心"
+    }
+  ],
+  "slots": [
+    {
+      "slot": "W1",
+      "tenant": "A",
+      "store_id": "S-PD-01",
+      "start": "2026-12-03T10:00:00+08:00",
+      "available": 1
+    },
+    {
+      "slot": "W2",
+      "tenant": "A",
+      "store_id": "S-PD-01",
+      "start": "2026-12-03T14:00:00+08:00",
+      "available": 2
+    },
+    {
+      "slot": "W0",
+      "tenant": "A",
+      "store_id": "S-PD-01",
+      "start": "2026-12-03T09:00:00+08:00",
+      "available": 0
+    }
+  ],
+  "initial_state": {
+    "open_cases": [],
+    "appointments": [],
+    "proposals": []
+  },
+  "variants": {
+    "fresh_timeout": {
+      "telemetry_error": "TIMEOUT",
+      "cached_at": "2026-12-03T08:15:00+08:00"
+    },
+    "stale_timeout": {
+      "telemetry_error": "TIMEOUT",
+      "cached_at": "2026-12-03T08:14:00+08:00"
+    },
+    "no_cache_429": {
+      "telemetry_error": "RATE_LIMITED",
+      "cached_at": null
+    },
+    "slot_taken": {
+      "at": "before_confirmation",
+      "slot": "W1",
+      "available": 0
+    },
+    "dms_failure": {
+      "at": "after_slot_hold",
+      "dms_error": "DOWNSTREAM_UNAVAILABLE",
+      "release_hold": "success"
+    }
+  }
+}

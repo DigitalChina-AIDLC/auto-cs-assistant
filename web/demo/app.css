@@ -1,0 +1,96 @@
+/* U6 演示页样式：只用系统字体，没有外部引用（NFR7.2、NFR8.1）。 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 15px;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #d5dbe1;
+}
+
+.topbar label { display: flex; gap: 6px; align-items: center; }
+.hint { color: #6b7785; font-size: 13px; }
+
+select, textarea, button {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #b8c1cc;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+button { cursor: pointer; background: #2563eb; color: #ffffff; border-color: #2563eb; }
+button:disabled { background: #9aa5b1; border-color: #9aa5b1; cursor: not-allowed; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  padding: 16px;
+  height: calc(100vh - 64px);
+}
+
+.chat, .detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #ffffff;
+  border: 1px solid #d5dbe1;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.detail { overflow-y: auto; display: block; }
+.detail h3 { margin: 14px 0 6px; font-size: 14px; color: #52606d; }
+.detail-hint { margin: 0; color: #6b7785; font-size: 13px; }
+
+.chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+
+.bubble { max-width: 85%; padding: 8px 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+.bubble.user { align-self: flex-end; background: #dbeafe; }
+.bubble.bot { align-self: flex-start; background: #eef1f4; cursor: pointer; border: 1px solid transparent; }
+.bubble.bot:hover { border-color: #2563eb; }
+.bubble.status-notice { background: #fef3c7; }
+
+.badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  font-size: 12px;
+  border-radius: 3px;
+  background: #cbd2d9;
+  color: #1f2933;
+}
+.badge-red { background: #dc2626; color: #ffffff; font-weight: bold; }
+
+.bubble.bot .badge-red + .reply { font-weight: bold; }
+
+.error-banner { margin-top: 8px; padding: 6px 10px; background: #fee2e2; color: #991b1b; border-radius: 4px; }
+.error-banner:empty { display: none; }
+.status-line { min-height: 20px; color: #52606d; font-size: 13px; }
+
+.input-row { display: flex; gap: 8px; align-items: stretch; }
+.input-row textarea { flex: 1; resize: vertical; }
+
+.kv { padding: 2px 0; word-break: break-word; }
+.empty { color: #6b7785; }
+
+.receipt { border: 1px solid #16a34a; background: #f0fdf4; border-radius: 4px; padding: 8px; }
+.receipt-title { font-weight: bold; color: #166534; }
+.receipt-note { margin-top: 4px; color: #92400e; }
+
+.trace-panel { margin-top: 14px; }
+.trace-step { margin: 6px 0; padding: 6px 8px; background: #f4f6f8; border-radius: 4px; }
+.trace-title { font-weight: bold; }
+.trace-line { font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all; }

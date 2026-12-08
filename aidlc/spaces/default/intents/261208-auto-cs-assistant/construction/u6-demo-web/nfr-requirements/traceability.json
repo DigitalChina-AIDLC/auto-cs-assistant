@@ -1,0 +1,15 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u6-demo-web",
+  "upstream_ids": ["NFR1","NFR2","NFR3","NFR4","NFR5","NFR6","NFR7","NFR8"],
+  "coverage": [
+    { "id": "NFR1", "status": "N/A", "target": "the page makes no red-line decision; it shows the risk level, reply and status returned by u4-conversation unchanged and adds no text of its own about risk or registration" },
+    { "id": "NFR2", "status": "N/A", "target": "determinism belongs to u4-conversation and u5-golden-evaluator; the page only renders the response" },
+    { "id": "NFR3", "status": "OK", "target": "security-requirements.md" },
+    { "id": "NFR4", "status": "OK", "target": "security-requirements.md" },
+    { "id": "NFR5", "status": "OK", "target": "security-requirements.md" },
+    { "id": "NFR6", "status": "OK", "target": "security-requirements.md" },
+    { "id": "NFR7", "status": "OK", "target": "performance-requirements.md" },
+    { "id": "NFR8", "status": "OK", "target": "performance-requirements.md" }
+  ]
+}

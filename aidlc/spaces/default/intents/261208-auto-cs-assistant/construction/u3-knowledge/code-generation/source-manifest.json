@@ -1,0 +1,19 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-knowledge",
+  "version": 1,
+  "writes": [
+    { "path": "pyproject.toml" },
+    { "path": "src/autocs.egg-info/" },
+    { "path": "src/autocs_knowledge/__init__.py" },
+    { "path": "src/autocs_knowledge/py.typed" },
+    { "path": "src/autocs_knowledge/models.py" },
+    { "path": "src/autocs_knowledge/ingest.py" },
+    { "path": "src/autocs_knowledge/retriever.py" },
+    { "path": "src/autocs_knowledge/data/clauses.json" },
+    { "path": "tests/u3_knowledge/__init__.py" },
+    { "path": "tests/u3_knowledge/conftest.py" },
+    { "path": "tests/u3_knowledge/test_ingest.py" },
+    { "path": "tests/u3_knowledge/test_retriever.py" }
+  ]
+}

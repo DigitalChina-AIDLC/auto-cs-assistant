@@ -16,13 +16,13 @@
 
 ## 实现步骤
 
-- [ ] **Step 1：项目结构与配置**
+- [x] **Step 1：项目结构与配置**
   - 修改 `pyproject.toml`：在包列表中加入 `autocs_knowledge`；新增 `[project.optional-dependencies] aws = ["boto3>=1.34"]`；把 `data/*.json` 声明为 `autocs_knowledge` 的包数据。
   - 新建 `src/autocs_knowledge/__init__.py` 和 `py.typed`。
-- [ ] **Step 2：测试运行器**
+- [x] **Step 2：测试运行器**
   - 新建 `tests/u3_knowledge/__init__.py` 和 `conftest.py`。conftest 提供两个 fixture：一个是知识库源目录（资料中的 `02-知识库/`），另一个是用临时目录构造的测试文档。
   - 测试命令：`python -m pytest tests/u3_knowledge -q`。
-- [ ] **Step 3：数据模型与导入（实现）**
+- [x] **Step 3：数据模型与导入（实现）**
   - `src/autocs_knowledge/models.py`：定义 KnowledgeClause、RetrievalQuery、RetrievalHit，以及 RetrievalResult。RetrievalResult 包含 `hits`、`error`（取值为 None 或 RETRIEVAL_UNAVAILABLE）、`source`（取值为 local 或 bedrock）和 `latency_ms`。前三个实体来自 entities.md；RetrievalResult 是 functional-spec.md 对外接口中 `search` 的返回值，本步把它的字段写明。
   - `src/autocs_knowledge/ingest.py`：
     - `parse_document(path)`：按 BR1.1 切片。标题用正则 `^##\s+([A-Z]{3}-\d{2})\s*·\s*(.+)$` 匹配，允许“·”两侧有空格。一级标题和第一个二级标题之前的前言不算条款。同一文件中条款号重复、标题没有条款号、正文为空，这三种情况都抛出 `IngestError`，报错信息带文件名和行号。
@@ -37,7 +37,7 @@
       - `--from-clauses` 直接使用已有的 `clauses.json`，供回滚时使用。
       - Knowledge Base ID、数据源 ID、桶名和前缀从环境变量 `AUTOCS_KB_ID`、`AUTOCS_KB_DATA_SOURCE_ID`、`AUTOCS_KB_BUCKET`、`AUTOCS_KB_PREFIX` 读取。
   - `src/autocs_knowledge/data/clauses.json`：对资料 `02-知识库/` 运行一次本地导入后生成，共 13 条条款。
-- [ ] **Step 4：数据模型与导入（测试）**
+- [x] **Step 4：数据模型与导入（测试）**
   - `tests/u3_knowledge/test_ingest.py`，包含以下测试：
     1. 资料中的 4 份文档切出 13 条条款，条款号集合正确。
     2. 标题中“·”两侧有无空格都能解析。
@@ -48,7 +48,7 @@
     7. 没有元数据映射时，四项元数据都是 `*`。
     8. 包内的 `clauses.json` 与重新导入的结果一致。
     9. bedrock 模式使用桩客户端：上传了元数据文件，删除了旧条款，同步作业失败时以非零状态退出。
-- [ ] **Step 5：检索（实现）**
+- [x] **Step 5：检索（实现）**
   - `src/autocs_knowledge/retriever.py`：
     - `Retriever` 协议，包含 `search(query) -> RetrievalResult` 和 `get_clause(clause_id)` 两个方法（BR2.4）。
     - `LocalRetriever`：
@@ -61,7 +61,7 @@
       - 出错时返回 `hits=[]` 和 `error=RETRIEVAL_UNAVAILABLE`（BR2.3）。
       - 从返回结果的元数据中读取 clause_id。
   - 查询文本的脱敏不在本单元做。调用方 U4 必须先调用 U1 的 `mask_text` 再组装查询；这一约定写在 `retriever.py` 的 docstring 中。
-- [ ] **Step 6：检索（测试）**
+- [x] **Step 6：检索（测试）**
   - `tests/u3_knowledge/test_retriever.py`，包含以下测试：
     1. “早上打不着火 仪表很暗”能命中 TRI-02。
     2. 查询中的车型为 XX 品牌时，构造的 YY 品牌条款不会返回；没有车辆时只返回通用条款。
@@ -71,7 +71,7 @@
     6. 本地检索 13 条条款的耗时小于 50 毫秒。
     7. BedrockRetriever 使用桩：超时或异常时返回空结果和 RETRIEVAL_UNAVAILABLE；正常返回时能解析出 clause_id。
   - 运行 `python -m pytest tests/u3_knowledge -q`、`python -m ruff check src/autocs_knowledge tests/u3_knowledge`、`python -m mypy src/autocs_knowledge`。
-- [ ] **Step 7：文档与追溯**
+- [x] **Step 7：文档与追溯**
   - 在每个模块的 docstring 中写明它实现的 BR 编号。
   - 编写 code-summary.md 和 traceability.json。
 

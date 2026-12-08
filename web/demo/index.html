@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽车客服助手 演示页</title>
+<link rel="stylesheet" href="app.css">
+<script src="catalog.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <label>登录身份
+    <select id="identity"></select>
+  </label>
+  <label>当前车辆
+    <select id="vehicle"></select>
+  </label>
+  <button id="new-session" type="button">新会话</button>
+  <span class="hint">身份仅为演示用测试上下文，不是真实登录</span>
+</header>
+<main class="layout">
+  <section class="chat" aria-label="聊天区">
+    <div id="chat-log" class="chat-log"></div>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <div id="status-line" class="status-line"></div>
+    <div class="input-row">
+      <textarea id="msg-input" rows="3" placeholder="请输入消息，回车发送，Shift+回车换行"></textarea>
+      <button id="send-btn" type="button">发送</button>
+    </div>
+  </section>
+  <aside class="detail" aria-label="详情面板">
+    <p class="detail-hint">点击左侧任一条系统答复，可切换到那一轮的详情。</p>
+    <h3>结果 result</h3>
+    <div id="detail-result"></div>
+    <h3>条款号 citations</h3>
+    <div id="detail-citations"></div>
+    <h3>工单回执</h3>
+    <div id="detail-receipt"></div>
+    <details class="trace-panel">
+      <summary>处理过程 trace</summary>
+      <div id="detail-trace"></div>
+    </details>
+  </aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-business-tools",
+  "upstream_ids": ["NFR7.1","NFR7.2","NFR7.3","NFR1.1","NFR3.1","NFR4.1","NFR4.2","NFR5.1","NFR5.2","NFR8.1","NFR4.3","NFR4.4","NFR2.1","NFR2.2","NFR2.3","NFR2.4"],
+  "coverage": [
+    { "id": "NFR7.1", "status": "OK", "target": "monitoring-design ToolLatencyMs P95 metric" },
+    { "id": "NFR7.2", "status": "N/A", "target": "timeout implemented in code; no infrastructure needed" },
+    { "id": "NFR7.3", "status": "OK", "target": "CloudWatch Logs structured call record" },
+    { "id": "NFR1.1", "status": "N/A", "target": "queue routing implemented in code; no infrastructure needed" },
+    { "id": "NFR3.1", "status": "OK", "target": "SQS SSE-KMS and masked log fields" },
+    { "id": "NFR4.1", "status": "OK", "target": "DynamoDB keys and ElastiCache keys prefixed by tenant" },
+    { "id": "NFR4.2", "status": "OK", "target": "Secrets Manager signing key and Gateway inbound JWT authorizer" },
+    { "id": "NFR5.1", "status": "OK", "target": "DynamoDB turn counter table with conditional update" },
+    { "id": "NFR5.2", "status": "N/A", "target": "no outbound messaging integration provisioned" },
+    { "id": "NFR8.1", "status": "OK", "target": "pipeline stage 3 runs offline" },
+    { "id": "NFR4.3", "status": "OK", "target": "AgentCore Runtime stateless containers with external DynamoDB and ElastiCache" },
+    { "id": "NFR4.4", "status": "OK", "target": "DynamoDB on-demand and ElastiCache Serverless" },
+    { "id": "NFR2.1", "status": "N/A", "target": "determinism implemented in code; no infrastructure needed" },
+    { "id": "NFR2.2", "status": "OK", "target": "DynamoDB cases table conditional put" },
+    { "id": "NFR2.3", "status": "OK", "target": "DynamoDB Streams resend Lambda and SQS dead-letter queue" },
+    { "id": "NFR2.4", "status": "N/A", "target": "degradation implemented in code; no infrastructure needed" }
+  ]
+}

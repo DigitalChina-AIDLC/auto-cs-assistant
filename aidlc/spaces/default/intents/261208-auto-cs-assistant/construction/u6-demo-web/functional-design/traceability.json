@@ -1,0 +1,8 @@
+{
+  "stage": "functional-design",
+  "unit": "u6-demo-web",
+  "upstream_ids": ["FR11.3"],
+  "coverage": [
+    { "id": "FR11.3", "status": "OK", "target": "functional-spec.md" }
+  ]
+}

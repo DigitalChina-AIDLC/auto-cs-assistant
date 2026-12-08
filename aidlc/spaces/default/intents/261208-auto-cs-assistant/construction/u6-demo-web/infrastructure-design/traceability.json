@@ -1,0 +1,21 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u6-demo-web",
+  "upstream_ids": ["NFR7.1","NFR7.2","NFR7.3","NFR8.1","NFR3.1","NFR3.3","NFR3.2","NFR4.1","NFR4.2","NFR4.3","NFR5.1","NFR5.2","NFR6.1","NFR6.2"],
+  "coverage": [
+    { "id": "NFR7.1", "status": "N/A", "target": "page logic verified by unit tests; no infrastructure needed" },
+    { "id": "NFR7.2", "status": "OK", "target": "cicd-pipeline.md" },
+    { "id": "NFR7.3", "status": "N/A", "target": "page logic verified by unit tests; no infrastructure needed" },
+    { "id": "NFR8.1", "status": "OK", "target": "infrastructure-specification.md" },
+    { "id": "NFR3.1", "status": "OK", "target": "monitoring-design.md" },
+    { "id": "NFR3.3", "status": "OK", "target": "cicd-pipeline.md" },
+    { "id": "NFR3.2", "status": "N/A", "target": "rendering rule verified by unit tests; no infrastructure needed" },
+    { "id": "NFR4.1", "status": "N/A", "target": "identity header built in page code; no infrastructure needed" },
+    { "id": "NFR4.2", "status": "OK", "target": "infrastructure-specification.md" },
+    { "id": "NFR4.3", "status": "OK", "target": "cicd-pipeline.md" },
+    { "id": "NFR5.1", "status": "OK", "target": "cicd-pipeline.md" },
+    { "id": "NFR5.2", "status": "N/A", "target": "length check implemented in page code; no infrastructure needed" },
+    { "id": "NFR6.1", "status": "OK", "target": "monitoring-design.md" },
+    { "id": "NFR6.2", "status": "OK", "target": "monitoring-design.md" }
+  ]
+}

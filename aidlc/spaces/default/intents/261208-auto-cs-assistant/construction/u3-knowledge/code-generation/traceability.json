@@ -1,0 +1,25 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-knowledge",
+  "upstream_ids": ["FR5.1","FR10.1","NFR2.1","NFR3.1","NFR4.1","NFR5.1","NFR6.1","NFR7.1","NFR8.1","BR1.1","BR1.2","BR1.3","BR1.4","BR1.5","BR2.1","BR2.2","BR2.3","BR2.4"],
+  "coverage": [
+    { "id": "FR5.1", "status": "OK", "target": "src/autocs_knowledge/retriever.py" },
+    { "id": "FR10.1", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "NFR2.1", "status": "OK", "target": "tests/u3_knowledge/test_retriever.py" },
+    { "id": "NFR3.1", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "NFR4.1", "status": "OK", "target": "tests/u3_knowledge/test_retriever.py" },
+    { "id": "NFR5.1", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "NFR6.1", "status": "OK", "target": "src/autocs_knowledge/models.py" },
+    { "id": "NFR7.1", "status": "OK", "target": "tests/u3_knowledge/test_retriever.py" },
+    { "id": "NFR8.1", "status": "OK", "target": "tests/u3_knowledge/test_ingest.py" },
+    { "id": "BR1.1", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "BR1.2", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "BR1.3", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "BR1.4", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "BR1.5", "status": "OK", "target": "src/autocs_knowledge/ingest.py" },
+    { "id": "BR2.1", "status": "OK", "target": "src/autocs_knowledge/retriever.py" },
+    { "id": "BR2.2", "status": "OK", "target": "src/autocs_knowledge/retriever.py" },
+    { "id": "BR2.3", "status": "OK", "target": "src/autocs_knowledge/retriever.py" },
+    { "id": "BR2.4", "status": "OK", "target": "src/autocs_knowledge/retriever.py" }
+  ]
+}
