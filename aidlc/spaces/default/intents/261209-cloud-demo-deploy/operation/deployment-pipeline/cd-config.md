@@ -22,9 +22,9 @@
 | 1 | 部署前只读检查：账号尾号 6954；us-east-1 有默认 VPC；账号里没有别的 Express Mode 服务 | 三项都确认 |
 | 2 | 设 `$env:CDK_DOCKER` 为 `infra/scripts/wsl-docker.cmd` 的完整路径 | `wsl --exec docker --version` 能运行 |
 | 3（5a） | `deploy -c slice=container` | 10 分钟内完成，目标组健康数 1，`/healthz` 返回 `ok`；`ServiceEndpoint` 是纯主机名；任务卡在拉镜像就停下回来问你 |
-| 4（5b） | `deploy -c slice=auth`，然后用 `Read-Host -AsSecureString` 读入密码、`admin-set-user-password` 设置 | 不带登录被重定向到登录页；错误密码失败；正确密码后页面列出 5 个身份 |
-| 5（5c） | `deploy -c slice=auth -c log_level=DEBUG`，验证后改回 `INFO` 再部署 | 认证仍然生效；不通过就停下回来问你 |
-| 6（5d） | `deploy -c slice=bedrock` | 演示回合 `status` 为 `completed` 且 `result_code` 为 `OK`、`rule_version` 含模型标识 |
+| 4（5b） | `deploy -c slice=auth`，然后用 `Read-Host -AsSecureString` 读入密码、`admin-set-user-password` 设置 | 不带登录被重定向到登录页；错误密码失败；正确密码后页面列出 5 个身份，不出现 500；`infra/README.md` 的只读检查显示 ALB 安全组有出站 TCP 443 到 `0.0.0.0/0` 的规则 |
+| 5（5c） | `deploy -c slice=auth -c log_level=DEBUG`，验证后改回 `INFO` 再部署 | 认证仍然生效，出站 443 规则仍在（两次部署后各查一次）；不通过就停下回来问你 |
+| 6（5d） | `deploy -c slice=bedrock` | 演示回合 `status` 为 `completed` 且 `result_code` 为 `OK`、`rule_version` 含模型标识；出站 443 规则仍在 |
 | 7 | 九项冒烟检查（`infra/README.md`） | 全部通过 |
 | 8 | 在第 0 步记下的提交上打标签 `v0.2.0` 并推送 | 标签说明 `model=us.amazon.nova-pro-v1:0 rule_version=CS-DEC-V1 target=cloud-demo` |
 | 9 | 写部署记录：标签、提交、模型、规则版本、地址、每一步结果与时间、删除日期（部署完成日加 3 天） | 记录里没有密码和 Cookie |

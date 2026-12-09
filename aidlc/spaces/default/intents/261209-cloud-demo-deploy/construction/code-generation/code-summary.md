@@ -33,7 +33,7 @@
 | `python -m pytest backend/tests/test_trace_stdout.py -q` | 7 通过（评审修改后，见下面"评审意见的修改"） |
 | `pwsh -NoProfile -File backend/scripts/check.ps1` | 211 通过（原 204 加新 7），ruff 与密钥扫描通过 |
 | `pwsh -NoProfile -File evaluator/scripts/check.ps1` | 175 通过，与基线一致（评审修改没有碰评测器） |
-| `python -m pytest infra/tests -q -c infra/pytest.ini` | 36 通过（评审修改后） |
+| `python -m pytest infra/tests -q -c infra/pytest.ini` | 36 通过（评审修改后）；Step 11 后 39 通过；review-02 修改后 42 通过，覆盖率 95.58% |
 | infra 覆盖率命令（`--cov-fail-under=80`） | 通过，行覆盖率 95.54%（评审修改后） |
 | 后端覆盖率（参考，Build and Test 在完整测试集上正式测量） | 95%，`trace_recorder.py` 93% |
 | `npx aws-cdk@2.1149.0 synth -c slice=bedrock` 加虚构的 VPC 与子网上下文 | 成功，模板符合计划 |
@@ -53,6 +53,30 @@
 - **`wsl-docker.cmd` 是两行**（调用加退出码），计划写的是一行。
 - **Dockerfile 的 `FROM --platform=linux/amd64` 触发一条 Docker 警告**，不影响构建；计划的测试要求它，保留。
 
+## 部署后回到本阶段的修复（Step 11）
+
+2026-12-09 第一次真实部署时，第 5b 步登录回调返回 500。原因是 Express Mode 创建的 ALB 安全组只允许出站到它自己和任务的 8000 端口，ALB 访问不到 Cognito 的令牌接口。你选择回到 Code Generation 修代码。
+
+| 文件 | 修改 |
+|---|---|
+| `infra/cs_demo/stack.py` | `auth`、`bedrock` 切片给 ALB 安全组加一条由堆栈拥有的出站规则：TCP 443 到 `0.0.0.0/0`（访问 Cognito 令牌接口）；`container` 切片不加；入站规则不变 |
+| `infra/tests/test_stack.py` | 新增 3 个测试函数（参数化后 6 个用例）：`auth`、`bedrock` 恰好一条这样的规则，`GroupId` 与任务入站规则的来源安全组相同；`container` 没有；三个切片所有安全组说明都是 ASCII |
+| `infra/README.md` | 5b 通过条件加"正确密码登录后不出现 500"并说明这条规则的来由；5c 同时确认规则在服务更新后仍在 |
+
+结果：`infra/tests` 42 个通过（首次实现时 39 个，评审修改后加了 ASCII 测试）；覆盖率 95.58%（`stack.py` 95%、`wsl_docker.py` 97%）；ruff 格式与检查通过；本机 `cdk synth -c slice=auth` 成功。规则能否解决 500、能否在服务更新后保留，要在重新部署的 5b、5c 和 5d 之后验证。
+
+安全影响：规则允许 ALB 向任意公网地址的 TCP 443 发起连接。用意是登录回调时访问 Cognito 的令牌和用户信息接口，但规则本身不限制目的地：Cognito 没有固定 IP 段，也没有托管前缀列表，安全组不能按域名放行。入站暴露面不变。这是对已批准的 `security-design.md`、`infrastructure-specification.md` 的补充（两份文档没有写 ALB 出站规则），在本阶段批准时由你确认。
+
+首次评审（review-02）的修改：
+
+| 意见 | 修改 |
+|---|---|
+| R-07（Critical） | 安全组规则说明改成 ASCII 英文 "HTTPS from the ALB to the Cognito token endpoint during login"（EC2 拒绝非 ASCII 说明，原中文说明会让部署失败）；新增 `test_security_group_descriptions_are_ascii`，三个切片所有安全组和规则的说明都必须是 ASCII |
+| R-08 | 出站规则测试改为断言其 `GroupId` 与任务入站规则的 `SourceSecurityGroupId` 完全相同，且引用 `LoadBalancerSecurityGroups` |
+| R-09 | README 增加只读检查命令（从 ALB 读出安全组 ID，查出站 443 规则），在 5b、5c 和 5d 之后各做一次；规则丢失时停下，不手工补规则、不继续 5d |
+| R-10 | 本节和计划 Step 11、README 的措辞改准：规则放行所有公网 443，Cognito 只是用意 |
+| R-11 | `unit-test-instructions.md` 补上新测试；`traceability.json` 加出站规则的映射 |
+
 ## 评审意见的修改（你要求修掉 R-01 至 R-06）
 
 | 意见 | 修改 |
@@ -71,6 +95,7 @@
 ## 仍待部署时验证的风险
 
 - 已知风险 1：认证规则优先级写成 `1`，是否与 Express Mode 自建规则冲突、主机名条件取值是否是纯主机名、服务更新后是否仍生效，都在第 5c 步验证。
+- ALB 出站 443 规则（Step 11）：ALB 安全组由 Express Mode 管理，服务更新时可能收回或重建这条规则，CloudFormation 看不到这种带外变化，重新部署同一切片也不一定补回；Express Mode 如果自己加了相同规则，部署会报重复规则。处理：README 在 5b、5c、5d 之后各做一次只读检查，规则丢失或部署报重复时停下回来问，不手工改安全组。
 - 已知风险 2、5：默认 VPC 是否存在、账号里有没有别的 Express Mode 服务，部署前只读检查。
 
 ## 环境变化

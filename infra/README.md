@@ -53,6 +53,20 @@ git status                                                      # 工作区干�
 
 主机名或回调地址的问题在 5b 就会暴露（登录跳转失败或回调被拒），不用等到 5c。
 
+5b 说明：堆栈给 ALB 安全组加了一条出站 TCP 443 规则，因为 Express Mode 的 ALB 安全组默认只允许出站到自己和任务的 8000 端口；2026-12-09 首次真实部署时登录回调因此返回 500。
+
+这条规则放行的是 ALB 到任意公网地址的 TCP 443，不只到 Cognito：Cognito 令牌端点没有固定 IP 段，安全组又不能按域名放行。用意是让 ALB 在登录回调时访问 Cognito 的令牌和用户信息接口。ALB 本身只转发到任务和调用 Cognito，不会主动访问别的地址。
+
+在 5b、5c 的两次部署之后和 5d 之后，各做一次只读检查，确认这条规则还在（安全组 ID 从 ALB 读出，不写死）：
+
+```powershell
+$lbArn = aws elbv2 describe-load-balancers --region us-east-1 --query "LoadBalancers[?starts_with(LoadBalancerName, 'ecs-express-gateway-alb')].LoadBalancerArn | [0]" --output text
+$sgId = aws elbv2 describe-load-balancers --region us-east-1 --load-balancer-arns $lbArn --query "LoadBalancers[0].SecurityGroups[0]" --output text
+aws ec2 describe-security-groups --region us-east-1 --group-ids $sgId --query "SecurityGroups[0].IpPermissionsEgress[?FromPort==``443`` && ToPort==``443``]"
+```
+
+通过条件：输出里有一条 `IpProtocol` 为 `tcp`、端口 443、`CidrIp` 为 `0.0.0.0/0` 的规则。如果账号里有多个 `ecs-express-gateway-alb` 开头的负载均衡器，改用堆栈资源里的那个。规则不在（Express Mode 在服务更新时改写了安全组）：停下，不要手工加规则，也不要继续 5d，回来找负责人决定。手工加规则会和堆栈定义不一致，下一次部署时状态不可预期。
+
 ## 切片与部署命令
 
 切片由 CDK 上下文 `slice` 决定，默认值 `container` 写在 `cdk.json`。顺序必须是 5a、5b、5c、5d：入口认证先于 Bedrock 权限，避免公网上没有保护又能产生模型费用。
@@ -63,9 +77,9 @@ git status                                                      # 工作区干�
 |---|---|---|
 | 合成 | `npx aws-cdk@2.1149.0 synth -c slice=bedrock` | 成功；模板里没有 `AKIA`，`APP_MODE` 只有 `demo` |
 | 5a 只有容器（先读上面“5a 的额外检查和停下条件”） | `npx aws-cdk@2.1149.0 deploy -c slice=container` | 10 分钟内完成；目标组健康数为 1；地址的 `/healthz` 返回 `ok` |
-| 5b 加登录 | `npx aws-cdk@2.1149.0 deploy -c slice=auth`，然后设密码（见下） | 不带登录访问被重定向到 Cognito；错误密码失败；正确密码登录后页面列出 5 个身份 |
-| 5c 验证认证不被覆盖 | `npx aws-cdk@2.1149.0 deploy -c slice=auth -c log_level=DEBUG`，验证后用 `-c log_level=INFO` 再部署一次 | 认证仍然生效；不通过就停下回来问（已知风险 1） |
-| 5d 加 Bedrock | `npx aws-cdk@2.1149.0 deploy -c slice=bedrock` | 登录后发一句需要模型的话，`status` 为 `completed` 且 `trace.result_code` 为 `OK`、`trace.rule_version` 含 `us.amazon.nova-pro-v1:0` |
+| 5b 加登录 | `npx aws-cdk@2.1149.0 deploy -c slice=auth`，然后设密码（见下） | 不带登录访问被重定向到 Cognito；错误密码失败；正确密码登录后页面列出 5 个身份，且正确密码登录后不出现 500 |
+| 5c 验证认证不被覆盖 | `npx aws-cdk@2.1149.0 deploy -c slice=auth -c log_level=DEBUG`，验证后用 `-c log_level=INFO` 再部署一次 | 认证仍然生效，且 ALB 安全组上的出站 443 规则在服务更新后仍在；不通过就停下回来问（已知风险 1） |
+| 5d 加 Bedrock | `npx aws-cdk@2.1149.0 deploy -c slice=bedrock` | 登录后发一句需要模型的话，`status` 为 `completed` 且 `trace.result_code` 为 `OK`、`trace.rule_version` 含 `us.amazon.nova-pro-v1:0`；再做一次上面的出站 443 规则检查，规则仍在 |
 
 设置 `demo` 用户的密码（用户池 ID 取自堆栈输出 `UserPoolId`）。密码不要写进脚本、文件或命令历史记录。下面的做法让 `Read-Host -AsSecureString` 在提示符下读入密码（输入不回显，也不进历史），只在当前会话里转成明文放进变量，命令行里写的是变量名 `$plain`，PSReadLine 记录的是这几个字符，不是密码本身；用完立刻清掉变量：
 

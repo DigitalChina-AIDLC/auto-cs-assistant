@@ -52,5 +52,8 @@
     { "id": "NFR6.3", "status": "N/A", "target": "无持久存储，任务替换后会话丢失是已接受的行为" },
     { "id": "NFR6.4", "status": "N/A", "target": "沿用后端 30 分钟空闲失效，不改" },
     { "id": "NFR6.5", "status": "OK", "target": "infra/README.md" }
+  ],
+  "notes": [
+    { "item": "Step 11：ALB 安全组出站 TCP 443 到 0.0.0.0/0（AlbEgressToCognito）", "maps_to": "NFR Design 1.1 入口认证（Cognito 用户名密码登录）；没有单独的需求编号", "targets": ["infra/cs_demo/stack.py", "infra/tests/test_stack.py", "infra/README.md"], "reason": "入口认证的登录回调需要 ALB 访问 Cognito 令牌接口；Express Mode 的 ALB 安全组默认不允许，部署第 5b 步因此返回 500。规则放行所有公网 443，Cognito 只是用意" }
   ]
 }

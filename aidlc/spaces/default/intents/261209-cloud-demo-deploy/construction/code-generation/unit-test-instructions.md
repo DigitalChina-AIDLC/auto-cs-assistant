@@ -39,6 +39,14 @@ pwsh -NoProfile -File backend/scripts/check.ps1
 pwsh -NoProfile -File evaluator/scripts/check.ps1
 ```
 
+## Step 11 新增的 infra 测试
+
+`infra/tests/test_stack.py` 在部署第 5b 步后新增 3 个测试函数（按切片参数化后共 6 个用例），`infra/tests` 共 42 个用例：
+
+- `test_alb_egress_https_rule_with_auth`：`auth`、`bedrock` 切片恰好一条 `AWS::EC2::SecurityGroupEgress`，TCP 443、`0.0.0.0/0`；其 `GroupId` 与任务入站规则的 `SourceSecurityGroupId` 完全相同（都是服务返回的 ALB 安全组），说明是 ASCII。
+- `test_container_slice_has_no_alb_egress_rule`：`container` 切片没有这条规则。
+- `test_security_group_descriptions_are_ascii`：三个切片里所有安全组和安全组规则的说明都只含 ASCII 字符（EC2 拒绝非 ASCII 说明）。
+
 ## 覆盖率目标
 
 - `infra/cs_demo` 与 `infra/scripts`：行覆盖率不低于 80%，由上面的覆盖率命令检查。

@@ -15,7 +15,7 @@
 | 出问题的步骤 | 退回命令（在 `infra/` 下） | 结果 |
 |---|---|---|
 | 5d（Bedrock） | `npx aws-cdk@2.1149.0 deploy -c slice=auth` | 撤销 Bedrock 权限，登录仍在；不再产生模型费用 |
-| 5b、5c（登录） | `npx aws-cdk@2.1149.0 deploy -c slice=container` | 撤销 Cognito 与认证规则；公网又变成无登录，但此时没有 Bedrock 权限，不产生模型费用 |
+| 5b、5c（登录） | `npx aws-cdk@2.1149.0 deploy -c slice=container` | 撤销 Cognito、认证规则和 ALB 出站 443 规则；公网又变成无登录，但此时没有 Bedrock 权限，不产生模型费用 |
 
 退回后，查明原因，修好后新提交，从 `cd-config.md` 第 0 步重来。
 

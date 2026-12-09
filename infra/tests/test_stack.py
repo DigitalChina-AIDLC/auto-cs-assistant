@@ -256,3 +256,38 @@ def test_task_security_group_ingress_only_from_alb():
     props = ingress["Properties"]
     assert props["FromPort"] == 8000 and props["ToPort"] == 8000
     assert "SourceSecurityGroupId" in props and "CidrIp" not in props
+
+
+@pytest.mark.parametrize("slice_name", ["auth", "bedrock"])
+def test_alb_egress_https_rule_with_auth(slice_name):
+    tpl = _template(slice_name)
+    (egress,) = _resources(tpl, "AWS::EC2::SecurityGroupEgress").values()
+    props = egress["Properties"]
+    assert props["IpProtocol"] == "tcp"
+    assert props["FromPort"] == 443 and props["ToPort"] == 443
+    assert props["CidrIp"] == "0.0.0.0/0"
+    # 作用对象是服务返回的 ALB 安全组：与任务入站规则的来源安全组是同一个表达式
+    (ingress,) = _resources(tpl, "AWS::EC2::SecurityGroupIngress").values()
+    assert props["GroupId"] == ingress["Properties"]["SourceSecurityGroupId"]
+    group = json.dumps(props["GroupId"])
+    assert "LoadBalancerSecurityGroups" in group
+    assert "TaskSecurityGroup" not in group
+    # EC2 安全组规则说明只接受 ASCII 字符，非 ASCII 会让部署失败
+    assert props["Description"].isascii()
+
+
+@pytest.mark.parametrize("slice_name", ["container", "auth", "bedrock"])
+def test_security_group_descriptions_are_ascii(slice_name):
+    tpl = _template(slice_name)
+    for rtype, key in (
+        ("AWS::EC2::SecurityGroup", "GroupDescription"),
+        ("AWS::EC2::SecurityGroupIngress", "Description"),
+        ("AWS::EC2::SecurityGroupEgress", "Description"),
+    ):
+        for res in _resources(tpl, rtype).values():
+            value = res["Properties"].get(key, "")
+            assert isinstance(value, str) and value.isascii(), (rtype, value)
+
+
+def test_container_slice_has_no_alb_egress_rule():
+    assert not _resources(_template("container"), "AWS::EC2::SecurityGroupEgress")

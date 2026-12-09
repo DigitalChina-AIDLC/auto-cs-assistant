@@ -1,6 +1,6 @@
 # 跨单元追踪：云端演示
 
-来源：`aidlc engine sensor-traceability --stage build-and-test` 的输出。这个计划没有拆分单元，所有条目都由 Code Generation 阶段的一次实现完成。
+来源：`aidlc engine sensor-traceability --stage build-and-test` 的输出。这个计划没有拆分单元，所有条目都由 Code Generation 阶段的一次实现完成。2026-12-09 加入 Step 11（ALB 出站 443 规则）后重新运行，结果与第一次相同；这条规则没有单独的需求编号，在 Code Generation 的 `traceability.json` 里记为对 NFR Design 1.1 入口认证的补充。
 
 **结论：未通过（1 个未覆盖）。**
 

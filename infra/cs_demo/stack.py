@@ -239,6 +239,20 @@ class AutoCsDemoStack(Stack):
 
         # --- Cognito 登录（auth、bedrock 切片）---
         if with_auth:
+            # Express Mode 的 ALB 安全组默认只允许出站到自己和任务的 8000 端口，
+            # ALB 登录回调时访问不了 Cognito 令牌接口（部署第 5b 步发现，回调返回 500）。
+            # 由堆栈自己拥有一条出站 HTTPS 规则；入站不变。
+            ec2.CfnSecurityGroupEgress(
+                self,
+                "AlbEgressToCognito",
+                group_id=alb_sg_id,
+                ip_protocol="tcp",
+                from_port=443,
+                to_port=443,
+                cidr_ip="0.0.0.0/0",
+                # EC2 安全组规则说明只接受 ASCII 字符，所以这里写英文。
+                description="HTTPS from the ALB to the Cognito token endpoint during login",
+            )
             self._add_auth(service)
 
         CfnOutput(self, "ServiceEndpoint", value=service.attr_endpoint)

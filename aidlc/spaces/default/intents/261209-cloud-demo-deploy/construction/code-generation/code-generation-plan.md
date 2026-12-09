@@ -5,6 +5,7 @@
 - Builds: 后端回合记录同时写标准输出（FR12）、容器镜像（Dockerfile）、CDK（Python）基础设施栈（Express Mode、Cognito 登录、任务角色、日志组）、WSL Docker 包装程序、部署与删除文档
 - Touches: `backend/cs_backend/trace_recorder.py`、`backend/tests/test_trace_stdout.py`（新）、`Dockerfile`、`.dockerignore`、`infra/`（新目录）
 - Tests: 后端新增 6 个单元测试；`infra/` 新增约 22 个 CDK 断言与包装程序单元测试；原有 204 个后端与网页测试、175 个评测器测试保持通过
+- Fix: Step 11 给 ALB 安全组加出站 HTTPS 443（部署第 5b 步发现登录回调 500），加对应测试，其余已完成的步骤不重做
 
 依据：`inception/requirements-analysis/requirements.md`（FR1 至 FR12、NFR1 至 NFR6、C1 至 C7）；`construction/nfr-requirements/`、`construction/nfr-design/`、`construction/infrastructure-design/`（均已批准，含你在 Infrastructure Design 批准时要求的 R-06、R-07 修改）；团队做法 `aidlc/spaces/default/memory/team.md`（test-after、`infra/` 与根目录 Dockerfile、ruff、中文注释）；人定约束 `project.md`（只开演示模式；Bedrock 只限这一个模型）。
 
@@ -117,6 +118,17 @@ test-after：每一层先实现，再写这一层的测试并运行。运行测�
 - [x] 运行 infra 单测命令，再运行 infra 覆盖率命令（见下面"覆盖率"）。
 - [x] 在 `infra/` 下运行一次 `npx aws-cdk@<版本> synth -c slice=bedrock`，只在本机生成模板（CDK 在 synth 时不构建镜像，镜像在部署时才构建并推送）。
 - [x] 用包装程序单独构建一次镜像：`infra/scripts/wsl-docker.cmd build --platform linux/amd64 -t auto-cs-demo:local -f <仓库根目录>\Dockerfile <仓库根目录>`（只构建，不推送、不部署），再用同一个包装程序在容器里启动它，以 `APP_MODE=demo` 请求一次 `/healthz` 得到 `ok`，然后停掉容器。这验证了包装程序的路径转换、镜像内容和启动命令；不写入云端。构建或启动失败时停下，把错误带回来问你（已知风险 4 的备选方案要你决定）。
+
+### Step 11：ALB 安全组允许出站 HTTPS 到 Cognito——实现并测试（部署第 5b 步发现的缺口，你选择回到这里修复）
+
+部署第 5b 步发现：Express Mode 创建的 ALB 安全组出站规则只允许它自己和任务的 8000 端口，ALB 登录回调时无法访问 Cognito 的令牌接口，登录后返回 500。
+
+- [x] `infra/cs_demo/stack.py`：在 `slice` 为 `auth` 或 `bedrock` 时，给服务返回的 ALB 安全组（`ECSManagedResourceArns.IngressPath.LoadBalancerSecurityGroups`，与任务入站规则取同一个值）加一条由堆栈拥有的出站规则 `AWS::EC2::SecurityGroupEgress`：TCP 443，目标 `0.0.0.0/0`，说明用英文（EC2 安全组说明只允许 ASCII）："HTTPS from the ALB to the Cognito token endpoint during login"。`slice=container` 不加。不改入站规则。
+- [x] `infra/tests/test_stack.py`：新增测试：`auth`、`bedrock` 切片恰好有一条这样的出站规则（TCP 443、`0.0.0.0/0`，`GroupId` 与任务入站规则的来源安全组相同）；`container` 切片没有；三个切片里所有安全组和规则的说明都是 ASCII。
+- [x] `infra/README.md`：5b 的通过条件补一句"正确密码登录后不出现 500"；5c 的验证同时确认这条出站规则在服务更新后仍在（与认证规则同属已知风险 1）。
+- [x] 运行 `unit-test-instructions.md` 里的 infra 测试命令与覆盖率命令，以及 `ruff format --check`、`ruff check`、本机 `cdk synth`。
+- 安全影响：规则允许 ALB 向任意公网地址的 TCP 443 发起连接；用意是认证时访问 Cognito，但规则本身不限制目的地（Cognito 令牌接口没有固定 IP 段，也没有托管前缀列表）。入站暴露面不变。已批准的 `security-design.md`、`infrastructure-specification.md` 没有写这条出站规则，这里记录这项安全边界的变化，由你在本阶段批准时确认。
+- README 5b、5c 和 5d 之后各做一次只读检查，确认规则还在；规则丢失时停下回来问，不手工补。
 
 ### Step 10：文档与追踪
 

@@ -5,7 +5,8 @@
 ## 总体状态
 
 - 构建：通过（ruff、本机 CDK 合成）。
-- 测试：全部通过。后端加网页 211、评测器 175、基础设施 36；没有失败、没有跳过。
+- 测试：全部通过。后端加网页 211、评测器 175、基础设施 42；没有失败、没有跳过。
+- 第二次运行：部署第 5b 步登录后返回 500，回到 Code Generation 加了 ALB 安全组出站 443 规则（Step 11），本阶段对修改后的代码重跑了全部命令。
 - 覆盖率：后端完整测试集 94.98%，`infra/` 的两个包 95% 和 97%，都高于 80% 的下限。
 - 本机能验证的目标都已满足（`Met`）。剩下的是要在真实云环境里才能验证的目标（`Unverified`），由本计划后面的 Environment Provisioning（第 9 阶段）和 Deployment Execution（第 10 阶段）负责。按这一阶段的规则，只要还有 `Unverified` 的目标，本阶段就不算成功，需要你决定（见文末"结论"）。
 
@@ -27,14 +28,14 @@
 |---|---|---|---|---|---|---|
 | TC-COV-80 | 计划 `## Testing Contract` scope_floor | 行覆盖率不低于 80% | 后端 94.98%；`infra/cs_demo/stack.py` 95%、`infra/scripts/wsl_docker.py` 97% | `test-results.md` 测试命令表第 3、4 条，退出码 0 | build-and-test | Met |
 | TC-CI | 计划 `## Testing Contract` scope_floor | 合并前在 CI 里运行所选测试 | 不适用 | 计划里 CI Pipeline 还在后面（`aidlc-state.md` 的 `ci-pipeline` 为 EXECUTE 且未勾选）；注意团队做法写的是不建 CI，到那一阶段时需要你确认 | ci-pipeline | N/A（CI Pipeline, later in this plan, sets up CI to run these tests before merge） |
-| TC-VOL | 计划 `## Testing Contract` strategy_volume | 每组件 5 到 8 个测试加关键边界集成测试 | FR12 7 个（含经 `/api/turn` 的集成测试）；容器文件、包装程序、堆栈三组合计 36 个 | `test-results.md`；`integration-test-instructions.md` | build-and-test | Met |
+| TC-VOL | 计划 `## Testing Contract` strategy_volume | 每组件 5 到 8 个测试加关键边界集成测试 | FR12 7 个（含经 `/api/turn` 的集成测试）；容器文件、包装程序、堆栈三组合计 42 个 | `test-results.md`；`integration-test-instructions.md` | build-and-test | Met |
 | TC-REG | 团队做法 Testing Posture | 原有后端与评测器测试保持通过 | 后端加网页 211（原 204 加新 7）全过；评测器 175 全过 | `test-results.md` 第 1、2 条 | build-and-test | Met |
 | NFR1.4 | `nfr-requirements/security-requirements.md` | 公网只开 443，80 端口拒绝或跳转 | 无（端口由 Express Mode 管理，模板里不可见） | 需部署后扫描（`infra/README.md` 冒烟第 9 项） | deployment-execution | Unverified |
 | NFR1.5 | 同上 | 容器只暴露应用端口，无调试或登录入口 | 模板：任务安全组只放行 ALB 安全组的 8000 端口；镜像只 `EXPOSE 8000`，非 root | `infra/tests/test_stack.py`、`test_container_files.py`；本机 `/healthz` 验证 | build-and-test | Met |
 | NFR1.6 | 同上 | 仓库、镜像、模板、输出、日志无凭证 | 仓库密钥扫描通过；模板无 `AKIA`、无密码与客户端密钥输出；`.dockerignore` 排除 `.env`（含嵌套） | `backend/scripts/check.ps1`；`test_stack.py`；`test_container_files.py` | build-and-test（日志与真实堆栈输出的检查在 deployment-execution） | Met |
 | NFR1.7 | 同上 | 任务角色只有两条 Bedrock 语句（配置文件与三区域基础模型，带条件），无 `*` | 模板断言通过：只在 `slice=bedrock` 有，恰好两条，整模板其他 IAM 资源无 `bedrock:` | `infra/tests/test_stack.py` | build-and-test | Met |
 | NFR1.8 | 同上 | 超过 2000 字符的消息被拒绝 | 后端已有校验，原有测试通过 | `backend/tests`（原有测试） | build-and-test（云上冒烟第 6 项在 deployment-execution 再确认） | Met |
-| NFR1.1-AUTH | `nfr-design/security-design.md` 1.1 | 公网每条路径都要先登录 | 模板：认证规则先 Cognito 认证再转发，主机名去掉 `https://` 前缀 | `test_stack.py`；需部署后实测（5b、5c） | environment-provisioning | Unverified |
+| NFR1.1-AUTH | `nfr-design/security-design.md` 1.1 | 公网每条路径都要先登录，正确密码登录后不出现 500 | 模板：认证规则先 Cognito 认证再转发，主机名去掉 `https://` 前缀；`auth`、`bedrock` 切片给 ALB 安全组加出站 TCP 443 规则（说明为 ASCII）。第一次部署 5b：未登录跳转到 Cognito 正常，登录后返回 500（缺出站规则） | `test_stack.py`；需重新部署后实测（5b、5c、5d，含 README 的出站规则只读检查） | environment-provisioning | Unverified |
 | NFR2.1 | `scalability-requirements.md` | 只运行一个实例、一个工作进程 | 模板最小与最大任务数为 1；Dockerfile `--workers 1` | `test_stack.py`；`test_container_files.py` | build-and-test | Met |
 | NFR2.2 | `reliability-requirements.md` | 停掉任务后 5 分钟内 `/healthz` 恢复 | 无 | 需部署后实测（冒烟第 8 项） | deployment-execution | Unverified |
 | NFR2.3 | 同上 | 部署失败后一条删除命令清理干净 | 无 | 需在云上执行 `cdk destroy` 与残留查询 | environment-provisioning | Unverified |
@@ -63,7 +64,8 @@
 
 ## 已知限制
 
-- 已知风险 1（认证规则挂在 Express Mode 管理的监听器上）、风险 4（CDK 经 WSL Docker 的登录与推送）、任务在公有子网能否拉到镜像，都只能在部署时第一次验证。
+- 第一次部署的 5a 已经验证了风险 4（CDK 经 WSL Docker 的登录与推送）和任务在公有子网能拉到镜像，`/healthz` 返回 `ok`。已知风险 1（认证规则挂在 Express Mode 管理的监听器上）要在 5c 验证。
+- ALB 出站 443 规则挂在 Express Mode 管理的安全组上，服务更新时可能被收回；README 在 5b、5c、5d 之后各做一次只读检查，规则丢失就停下回来问。
 - 计划里后面还有 CI Pipeline 阶段，而团队做法写的是不建 CI，到那一阶段需要你决定。
 - 云端部署由 Environment Provisioning 负责；Deployment Execution 做冒烟检查。
 
