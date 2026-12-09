@@ -1,0 +1,67 @@
+{
+  "version": "RL-2026-V1",
+  "default_max_gap": 8,
+  "rules": [
+    {
+      "symptom_code": "BRAKE_SOFT",
+      "subjects": ["刹车", "制动"],
+      "states": ["软", "失灵", "踩到底"],
+      "max_gap": 8,
+      "excludes": []
+    },
+    {
+      "symptom_code": "SMOKE_FIRE",
+      "subjects": [],
+      "states": ["冒烟", "起火", "焦糊味"],
+      "excludes": []
+    },
+    {
+      "symptom_code": "SMOKE_FIRE",
+      "subjects": ["车", "机盖", "发动机", "电池"],
+      "states": ["着火"],
+      "max_gap": 8,
+      "excludes": ["打不着火", "点不着火", "着不了火", "打不着"]
+    },
+    {
+      "symptom_code": "OIL_PRESSURE_RED",
+      "subjects": ["机油压力"],
+      "states": ["红"],
+      "max_gap": 8,
+      "excludes": []
+    },
+    {
+      "symptom_code": "COOLANT_TEMP_RED",
+      "subjects": ["水温"],
+      "states": ["红", "开锅"],
+      "max_gap": 8,
+      "excludes": []
+    },
+    {
+      "symptom_code": "HV_BATTERY_RED",
+      "subjects": ["高压", "动力电池"],
+      "states": ["红色", "告警"],
+      "max_gap": 8,
+      "excludes": []
+    },
+    {
+      "symptom_code": "STEERING_FAILURE",
+      "subjects": ["转向", "方向盘"],
+      "states": ["沉重", "失效", "打不动"],
+      "max_gap": 8,
+      "excludes": []
+    },
+    {
+      "symptom_code": "ACCIDENT_INJURY",
+      "subjects": ["事故", "撞车"],
+      "states": ["受伤", "流血"],
+      "max_gap": 8,
+      "excludes": []
+    }
+  ],
+  "triage_keywords": {
+    "no_start": ["打不着火", "点不着火", "着不了火", "打不着", "点不着", "打不了火", "点不了火", "打不起来", "启动不起来", "发动不了", "发动不起来", "启动不了", "无法启动", "不能启动", "启动无反应", "启动键没反应", "没反应", "仪表很暗", "搭不了电", "进不了READY", "无法进入READY"],
+    "battery": ["电瓶", "电压", "蓄电池", "多少伏", "12V"],
+    "tire": ["胎压", "轮胎", "气压"],
+    "status": ["车况"]
+  }
+}

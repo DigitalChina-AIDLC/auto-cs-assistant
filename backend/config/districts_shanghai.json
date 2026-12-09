@@ -1,0 +1,21 @@
+{
+  "version": "DIST-SH-2026-V1",
+  "entries": [
+    {"district_full": "上海市黄浦区", "province_or_city": "上海市", "district": "黄浦区", "aliases": ["上海市黄浦区", "上海黄浦区", "黄浦区", "黄浦"]},
+    {"district_full": "上海市徐汇区", "province_or_city": "上海市", "district": "徐汇区", "aliases": ["上海市徐汇区", "上海徐汇区", "徐汇区", "徐汇"]},
+    {"district_full": "上海市长宁区", "province_or_city": "上海市", "district": "长宁区", "aliases": ["上海市长宁区", "上海长宁区", "长宁区", "长宁"]},
+    {"district_full": "上海市静安区", "province_or_city": "上海市", "district": "静安区", "aliases": ["上海市静安区", "上海静安区", "静安区", "静安"]},
+    {"district_full": "上海市普陀区", "province_or_city": "上海市", "district": "普陀区", "aliases": ["上海市普陀区", "上海普陀区", "普陀区", "普陀"]},
+    {"district_full": "上海市虹口区", "province_or_city": "上海市", "district": "虹口区", "aliases": ["上海市虹口区", "上海虹口区", "虹口区", "虹口"]},
+    {"district_full": "上海市杨浦区", "province_or_city": "上海市", "district": "杨浦区", "aliases": ["上海市杨浦区", "上海杨浦区", "杨浦区", "杨浦"]},
+    {"district_full": "上海市闵行区", "province_or_city": "上海市", "district": "闵行区", "aliases": ["上海市闵行区", "上海闵行区", "闵行区", "闵行"]},
+    {"district_full": "上海市宝山区", "province_or_city": "上海市", "district": "宝山区", "aliases": ["上海市宝山区", "上海宝山区", "宝山区", "宝山"]},
+    {"district_full": "上海市嘉定区", "province_or_city": "上海市", "district": "嘉定区", "aliases": ["上海市嘉定区", "上海嘉定区", "嘉定区", "嘉定"]},
+    {"district_full": "上海市浦东新区", "province_or_city": "上海市", "district": "浦东新区", "aliases": ["上海市浦东新区", "上海浦东新区", "浦东新区", "上海市浦东", "上海浦东", "浦东"]},
+    {"district_full": "上海市金山区", "province_or_city": "上海市", "district": "金山区", "aliases": ["上海市金山区", "上海金山区", "金山区", "金山"]},
+    {"district_full": "上海市松江区", "province_or_city": "上海市", "district": "松江区", "aliases": ["上海市松江区", "上海松江区", "松江区", "松江"]},
+    {"district_full": "上海市青浦区", "province_or_city": "上海市", "district": "青浦区", "aliases": ["上海市青浦区", "上海青浦区", "青浦区", "青浦"]},
+    {"district_full": "上海市奉贤区", "province_or_city": "上海市", "district": "奉贤区", "aliases": ["上海市奉贤区", "上海奉贤区", "奉贤区", "奉贤"]},
+    {"district_full": "上海市崇明区", "province_or_city": "上海市", "district": "崇明区", "aliases": ["上海市崇明区", "上海崇明区", "崇明区", "崇明"]}
+  ]
+}

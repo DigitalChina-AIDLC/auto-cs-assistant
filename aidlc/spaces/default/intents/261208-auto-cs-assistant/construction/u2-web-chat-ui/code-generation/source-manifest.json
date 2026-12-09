@@ -1,0 +1,11 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-web-chat-ui",
+  "version": 1,
+  "writes": [
+    { "path": "web/index.html" },
+    { "path": "web/app.js" },
+    { "path": "web/style.css" },
+    { "path": "backend/tests/test_web_ui.py" }
+  ]
+}

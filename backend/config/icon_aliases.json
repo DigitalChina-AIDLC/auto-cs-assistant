@@ -1,0 +1,26 @@
+{
+  "version": "ICON-2026-V1",
+  "aliases": {
+    "油壶": "OIL_PRESSURE",
+    "机油": "OIL_PRESSURE",
+    "温度计": "COOLANT_TEMP",
+    "水温": "COOLANT_TEMP",
+    "发动机图案": "MIL",
+    "发动机故障灯": "MIL",
+    "发动机灯": "MIL",
+    "胎压": "TPMS",
+    "轮胎感叹号": "TPMS",
+    "安全气囊": "AIRBAG",
+    "气囊": "AIRBAG",
+    "小人": "AIRBAG",
+    "ABS": "ABS_ESP",
+    "ESP": "ABS_ESP",
+    "扳手": "SERVICE_REMINDER"
+  },
+  "lamp_keywords": ["灯", "图标", "指示"],
+  "color_words": {
+    "red": ["红"],
+    "yellow": ["黄", "橙", "橘"],
+    "green": ["绿", "蓝"]
+  }
+}

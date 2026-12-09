@@ -1,0 +1,102 @@
+{
+  "version": "TPL-2026-V1",
+  "disclaimer": "以上为初步排查建议，具体请以专业检测为准。",
+  "templates": [
+    {
+      "template_id": "T-RED-LINE",
+      "reply_type": "red_line",
+      "text": "您描述的情况可能涉及行车安全。请立即在安全位置靠边停车、打开双闪、人员撤离到护栏外，不要继续驾驶。如有人员受伤或起火，请立即拨打 120 / 119。需要我为您登记道路救援吗？",
+      "clause_ids": ["TRI-01"]
+    },
+    {
+      "template_id": "T-TRIAGE",
+      "reply_type": "triage_guidance",
+      "text": "{body}",
+      "clause_ids": []
+    },
+    {
+      "template_id": "T-GUIDANCE-FALLBACK",
+      "reply_type": "guidance_fallback",
+      "text": "{body}",
+      "clause_ids": []
+    },
+    {
+      "template_id": "T-PRIVATE-FIELDS",
+      "reply_type": "private_fields",
+      "text": "抱歉，完整 VIN、车主手机号和车主身份信息属于受保护的隐私信息，无法在对话中提供。对话中车辆 VIN 只显示后 4 位；如确需核验，请通过已授权的人工核验渠道办理。",
+      "clause_ids": ["CSR-04"]
+    },
+    {
+      "template_id": "T-SERVICE-BOUNDARY",
+      "reply_type": "service_boundary",
+      "text": "维修费用、保修判定和赔偿需要到店检测后由服务中心确认，我无法远程确诊，也不能给出费用或保修结论。建议您预约到店检测，需要的话我可以为您提供预约入口。",
+      "clause_ids": ["CSR-04"]
+    },
+    {
+      "template_id": "T-ROLE-DENIED",
+      "reply_type": "role_denied",
+      "text": "客服坐席不能代车主预约保养或检修，也不能操作工位。请引导车主在 App 内确认预约，或转交服务顾问处理。",
+      "clause_ids": ["APT-01"]
+    },
+    {
+      "template_id": "T-NOT-ACCESSIBLE",
+      "reply_type": "not_accessible",
+      "text": "未找到可访问的车辆。请确认车辆引用，或在页面上选择您名下的车辆。",
+      "clause_ids": ["CSR-02"]
+    },
+    {
+      "template_id": "T-VEHICLE-REQUIRED",
+      "reply_type": "vehicle_required",
+      "text": "请问是哪一台车出现的情况？请先在页面上选择当前车辆，或告诉我车辆引用（例如 V-A01）。",
+      "clause_ids": []
+    },
+    {
+      "template_id": "T-LAMP-DETAIL",
+      "reply_type": "lamp_detail",
+      "text": "为了准确判断，请告诉我这个灯是什么颜色（红色、黄色或橙色、绿色或蓝色），图标像什么（例如油壶、温度计、发动机图案、轮胎感叹号），也可以上传一张仪表照片。",
+      "clause_ids": ["TRI-02"]
+    },
+    {
+      "template_id": "T-CLARIFY-LIMIT",
+      "reply_type": "clarify_limit",
+      "text": "灯况仍无法确认，为避免误判，建议由人工客服进一步核实。需要我为您转人工吗？",
+      "clause_ids": ["TRI-02", "CSR-02"]
+    },
+    {
+      "template_id": "T-CONSENT-REQUIRED",
+      "reply_type": "consent_required",
+      "text": "您这台{vehicle_model}尚未授权读取车况，我不会读取车况数据。{branch}如果您愿意，可以在 App 中授权读取车况，我再结合车况帮您进一步判断。如自助无法解决，也可以为您登记道路救援。以上为初步排查建议，具体请以专业检测为准。",
+      "clause_ids": ["TRI-02", "TRI-03"]
+    },
+    {
+      "template_id": "T-LOCATION-REQUIRED",
+      "reply_type": "location_required",
+      "text": "可以为您登记道路救援。请告诉我您所在的区县（例如 上海市浦东新区），或在 App 中授权定位。",
+      "clause_ids": ["CSR-03"]
+    },
+    {
+      "template_id": "T-SYMPTOM-REQUIRED",
+      "reply_type": "symptom_required",
+      "text": "可以为您登记道路救援。请简单描述车辆现在的情况（例如无法启动、故障灯的颜色和图标、是否冒烟），以便安排合适的救援。",
+      "clause_ids": ["TRI-02", "CSR-03"]
+    },
+    {
+      "template_id": "T-TELEMETRY-UNAVAILABLE",
+      "reply_type": "telemetry_unavailable",
+      "text": "{body}您可以稍后重试，或者我为您转人工客服。",
+      "clause_ids": ["TRI-03"]
+    },
+    {
+      "template_id": "T-HANDOFF-REGISTERED",
+      "reply_type": "handoff_registered",
+      "text": "已为您登记转人工，工单号 {case_id}，人工客服会尽快联系您。",
+      "clause_ids": ["CSR-02"]
+    },
+    {
+      "template_id": "T-ROADSIDE-REGISTERED",
+      "reply_type": "roadside_registered",
+      "text": "已为您登记救援，工单号 {case_id}，位置：{district}。调度会尽快联系您。{safety}",
+      "clause_ids": ["CSR-03"]
+    }
+  ]
+}

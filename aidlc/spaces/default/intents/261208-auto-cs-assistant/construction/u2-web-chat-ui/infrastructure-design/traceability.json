@@ -1,0 +1,20 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-web-chat-ui",
+  "upstream_ids": ["NFR7.1", "NFR7.2", "NFR7.3", "NFR7.4", "NFR7.5", "NFR3.1", "NFR3.2", "NFR3.3", "NFR3.4", "NFR3.5", "NFR1.1", "NFR4.1", "NFR6.1"],
+  "coverage": [
+    { "id": "NFR7.1", "status": "OK", "target": "monitoring-design.md 指标：回合等待超时，人工验证" },
+    { "id": "NFR7.2", "status": "N/A", "target": "登录超时由页面脚本实现，不需要基础设施" },
+    { "id": "NFR7.3", "status": "N/A", "target": "即时反馈由页面脚本实现，不需要基础设施" },
+    { "id": "NFR7.4", "status": "OK", "target": "infrastructure-specification.md 资源规格：三个静态文件合计不超过 100 KB，由 U1 同源托管" },
+    { "id": "NFR7.5", "status": "N/A", "target": "对话渲染由页面脚本实现，不需要基础设施" },
+    { "id": "NFR3.1", "status": "OK", "target": "cicd-pipeline.md 静态检查：没有浏览器存储" },
+    { "id": "NFR3.2", "status": "OK", "target": "cicd-pipeline.md 静态检查：没有解析 HTML 的写法" },
+    { "id": "NFR3.3", "status": "OK", "target": "infrastructure-specification.md 网络：同源，只请求三个接口；cicd-pipeline.md 静态检查" },
+    { "id": "NFR3.4", "status": "N/A", "target": "回合请求正文字段由页面脚本决定，不需要基础设施" },
+    { "id": "NFR3.5", "status": "N/A", "target": "车辆字段范围由 U1 接口和页面脚本决定，不需要基础设施" },
+    { "id": "NFR1.1", "status": "N/A", "target": "风险等级显示由页面脚本实现，不需要基础设施" },
+    { "id": "NFR4.1", "status": "N/A", "target": "时间原样显示由页面脚本实现，不需要基础设施" },
+    { "id": "NFR6.1", "status": "OK", "target": "infrastructure-specification.md 云依赖：无；cicd-pipeline.md 静态检查：密钥模式" }
+  ]
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汽车智能客服（演示）</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="chat-page">
+    <h1 class="page-title">汽车智能客服</h1>
+
+    <section id="identity-panel" class="panel" aria-label="身份与车辆">
+      <div id="identity-loading" class="notice" hidden>正在加载身份列表…</div>
+      <div id="identity-unavailable" class="notice notice-error" hidden>
+        <span id="unavailable-text"></span>
+        <button type="button" id="retry-identities" data-testid="retry-identities">重试</button>
+      </div>
+      <div id="identity-form" class="identity-form" hidden>
+        <label class="field">
+          <span>身份</span>
+          <select id="identity-select" data-testid="identity-select"></select>
+        </label>
+        <label class="field">
+          <span>车辆</span>
+          <select id="vehicle-select" data-testid="vehicle-select"></select>
+        </label>
+        <button type="button" id="start-session" data-testid="start-session">开始会话</button>
+      </div>
+      <div id="vehicle-hint" class="hint" hidden></div>
+      <div id="login-error" class="notice notice-error" hidden></div>
+    </section>
+
+    <section id="session-banner" class="banner" data-testid="session-banner" aria-live="polite"></section>
+
+    <section id="message-list" class="message-list" data-testid="message-list" aria-live="polite"></section>
+
+    <section class="composer" aria-label="输入区">
+      <textarea id="message-input" data-testid="message-input" rows="3" placeholder="请输入消息，回车发送，Shift+回车换行"></textarea>
+      <div class="composer-row">
+        <span id="char-count" class="char-count" data-testid="char-count">0 / 2000</span>
+        <span id="input-error" class="input-error"></span>
+        <button type="button" id="send-button" data-testid="send-button" disabled>发送</button>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

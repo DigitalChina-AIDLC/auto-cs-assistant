@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs-backend"
+version = "0.1.0"
+description = "汽车行业智能客服后端（u1-cs-backend）：规则引擎、拦截与脱敏、车辆与工单工具、回合编排"
+requires-python = ">=3.11"
+# 依赖锁定到已验证的版本（infrastructure-specification.md 依赖管理）；升级时同步跑 check 脚本。
+dependencies = [
+    "fastapi==0.165.2",
+    "starlette==1.10.0",
+    "uvicorn==0.56.0",
+    "pydantic==2.11.7",
+    "boto3==1.42.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.2",
+    "httpx==0.28.1",
+    "ruff==0.17.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cs_backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
