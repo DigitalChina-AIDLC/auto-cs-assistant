@@ -1,0 +1,31 @@
+## Review
+
+**Verdict:** NOT-READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-12-08T00:00:00Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/tech-stack-decisions.md > 测试 行（没有 Node 时跳过） | NFR3.2、NFR4.1、NFR5.2、NFR6.1、NFR6.2、NFR7.1、NFR7.3 的验证方式只有 `node --test`。没有 Node 的机器上这些测试全部跳过，等于这 7 条需求没有任何验证，而"在测试报告中说明"不会让测试失败。此外没有写最低 Node 版本（`node --test` 需要 18 及以上）。 | 写明最低 Node 版本。写明没有 Node 时的处理：要么用 pytest 包装器在缺 Node 时以明确的 skip 原因标出未验证的需求编号，并在 build-and-test 报告里逐条列为"未验证"；要么给这些需求补一条不依赖 Node 的验证方式（例如 Python 侧的字符串扫描）。要写清哪些需求允许在无 Node 时降级。 | New |
+| R-02 | Major | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/security-requirements.md > NFR3.2、NFR7.1、NFR7.3 的验证方式 | NFR3.2（含 `<script>` 的 reply "渲染后是纯文本"）、NFR7.1（发送期间按钮禁用）、NFR7.3（渲染只更新新增部分）都要验证 DOM 行为，但 Node 没有 DOM，也不引入 jsdom。tech-stack-decisions.md 说纯逻辑函数不含 DOM 绑定，所以这些测试在现有方案下无法写出。 | 二选一：（a）规定渲染函数接收一个可注入的 document 对象，并在测试里用一个只实现 `createElement`、`textContent`、`appendChild` 的最小桩来记录写入方式（桩上没有 `innerHTML` 属性，写它就报错）；（b）把这些需求改成"渲染函数返回展示数据，由单一的 DOM 写入函数落到 `textContent`"，并只验证展示数据和该函数的字符串扫描。选定后在 tech-stack-decisions.md 的"页面逻辑的可测试结构"中写明。 | New |
+| R-03 | Major | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/security-requirements.md > NFR4.2；functional-design/functional-spec.md > 对 U4 的跨单元依赖 | 对照 U4 的 `auth.py` 和 `local_app.py`：`PUBLIC_PATHS` 是精确匹配，静态文件挂在 `Mount("/")` 下，路径有 `/`、`/app.js` 等任意文件。放行规则没有写成可检验的条件：如果实现成"只要是 GET 就放行"，则 `GET /chat`、`GET /invocations` 也会绕过认证（随后得到 405，而不是 401）。NFR4.2 的验证只有"静态 GET 返回 200、`/chat` 无头返回 401、部署模式没有静态路径"，覆盖不到这一点。NFR4.2 的文字"也不放行无身份头的静态请求"与本地模式"放行静态 GET"自相矛盾（实际意思是部署模式不放行）。放行范围还取决于 `--static` 指向的目录：如果指到仓库根，源码、夹具都会不经认证被读取。 | 把放行条件写成需求：只在 `mode=inprocess` 且指定 `--static` 时，只放行 GET 和 HEAD，并且只放行静态目录内实际存在的文件路径（或固定白名单 `/`、`/index.html`、`/app.js`、`/app.css`、`/catalog.js`）。补测试：`GET /chat`、`GET /invocations` 无头仍为 401；`POST` 到静态路径无头为 401；路径穿越（`/../`、`..%2f`）不返回目录外文件；部署模式无静态路由。同时要求 `--static` 只指向 `web/demo/`（可在 local_app 里校验目录内只含这四个文件，或在运行说明里写明）。改正 NFR4.2 的矛盾措辞。把这项 U4 改动列为 U6 代码生成必须交付、且 U4 全量测试保持通过的项。 | New |
+| R-04 | Major | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/security-requirements.md > NFR3.1、NFR3.2、NFR4.3、NFR5.1；performance-requirements.md > NFR7.2、NFR8.1 | 字符串扫描既容易误报失败，也容易绕过。误报：`http://`、`https://` 会命中 SVG 的 `xmlns="http://www.w3.org/2000/svg"`、注释和说明文字；`confirm` 会命中 `window.confirm`、注释或"确认"相关英文词；NFR3.2 的禁用词出现在注释里（例如"不使用 innerHTML"）也会让测试失败。绕过：`window["local"+"Storage"]`、`console.info` 或 `console.debug`（NFR3.1 只禁了 `console.log`）、`el["inner"+"HTML"]`、`new Function(...)`、`setTimeout("...")` 字符串形式、`XMLHttpRequest` 或 `navigator.sendBeacon` 绕过"只有 `/chat` 一个 fetch"。NFR7.1"每次发送只有一次 `fetch`"按出现次数数也不等于运行次数。 | 规定扫描先去掉注释和字符串字面量里的无关内容（或只扫描 `app.js` 去注释后的文本），并定义一份禁用词表（加入 `console.` 全部方法、`new Function`、`XMLHttpRequest`、`sendBeacon`、`WebSocket`、`EventSource`、`setTimeout(` 字符串形式、`importScripts`）。外部地址检查只针对 `src`、`href`、`fetch` 参数和 `url(`，并明确 `xmlns` 例外。接口名检查用更精确的匹配（例如只检查 fetch 的参数列表，而不是全文含 `confirm`）。把"扫描只是防回归的检查，不是安全证明"写进需求，真正的约束靠 `textContent` 的 DOM 桩测试和 CSP（见下一条）。 | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/security-requirements.md > 缺少的需求（内容安全策略） | 页面脱离框架、只靠字符串扫描防 XSS 和外联。浏览器本身提供更可靠的约束：`index.html` 里的 `meta http-equiv="Content-Security-Policy"`，例如 `default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:`。它零依赖，不改 U4。 | 增加一条需求：`index.html` 带该 CSP，并用字符串扫描确认它存在、不含 `unsafe-inline` 和 `unsafe-eval`。可以顺带去掉 NFR4.3 一部分的外联扫描负担。 | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/performance-requirements.md > NFR7.3 | "200 条记录下仍不使输入框失去响应"没有可度量的阈值，验证方式"渲染函数只更新新增部分"检查的是实现方式，不是性能；它无法证明需求。 | 要么给阈值（例如在 Node 测试中，往 200 条记录的状态追加一轮，渲染函数在桩上的 DOM 写入次数不超过固定上限），要么把它降为设计说明，不作为需求编号。 | New |
+| R-07 | Minor | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/tech-stack-decisions.md > 静态文件位置 | `web/demo/` 在仓库里目前不存在（工作区没有 `web/` 目录）。文档说"部署包里不含页面"，但没有任何需求或测试去证明：如果部署镜像或打包脚本复制整个仓库，页面仍会进入镜像（虽然部署入口不挂载它）。`--static web/demo` 是相对路径，只有在仓库根目录运行才有效；目录不存在时 `StaticFiles` 会在启动时抛出 RuntimeError，缺少明确的提示。 | 写明由 U6 代码生成创建 `web/demo/` 的四个文件，并写明运行命令和工作目录（或让 `local_app` 把相对 `--static` 按仓库根解析）。增加一条验证：部署打包产物或镜像的复制清单不含 `web/`（如果打包由其他单元负责，把它记为跨单元检查并指明单元）。 | New |
+| R-08 | Minor | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/security-requirements.md > NFR3.2、NFR5.2、NFR6.2 的"来源"列 | 这些编号按单元自己的含义使用 NFR3 到 NFR6，但 requirements.md 里的 NFR3 是隐私（PII 出现次数为 0），NFR4 是租户隔离，NFR5 是无越界副作用，NFR6 是可复盘 trace。NFR3.2（防 XSS）、NFR4.2/4.3（本地使用限制）、NFR5.2（消息长度）、NFR6.2（错误提示）不是这些需求的细化，读者按编号会误以为它们是上游需求的子项。NFR3.1 的前半句（页面不拼接手机号、VIN、位置）也没有被"没有 localStorage 等"的扫描验证。 | 在文档开头说明这些是 U6 派生的需求，编号只表示它们挂靠的上游需求；或改成 U6 自己的编号前缀。给 NFR3.1 增加可验证的方法：node 测试里用含手机号和 VIN 形态的字符串检查展示数据只原样输出后端返回的字段，且页面代码没有构造这类字符串的逻辑。 | New |
+| R-09 | Minor | aidlc/spaces/default/intents/261208-auto-cs-assistant/construction/u6-demo-web/nfr-requirements/traceability.json > coverage 中 NFR1 与 NFR2 | N/A 的理由基本成立：红线判定和确定性属于 U4 和 U5，页面不做判定。但页面自己加了文案（`needs_input` 时"请补充信息"、回执卡"已登记"、RED 的醒目样式），这些属于 NFR1 关心的范围："RED 答复中'可以继续开'类表述为 0 次"。页面可以在 RED 回合旁加不当文案，也可以不显示 RED 标识。N/A 条目没有排除这一点。另外 NFR3、NFR4、NFR5 的 target 只写文件名，没有指到具体编号。 | NFR1 的 N/A 理由补一句：页面不为 RED 回合添加任何文案，只显示后端 reply，并保留 RED 标识（BR2.1）；可选地加一条 node 测试：risk_level 为 RED 时展示数据带 RED 标志，且页面自加文案不含"可以继续"。target 改为具体编号（例如 NFR3.1、NFR3.2）。NFR2 的 N/A 可保留（随机 session_id 不影响判定结果）。 | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| 未提供 | 本阶段的单元类型（ui）没有声明可运行的校验工具；traceability.json 结构（stage、unit、upstream_ids、coverage，状态为 OK 或 N/A）按人工检查符合格式，NFR1 到 NFR8 全部有条目 | 格式没有问题；内容上的改进见上表最后一行 |
+
+### Summary
+
+四条 Major 都出在"验证方式能否真正执行"上：没有 Node 时 7 条需求无验证、DOM 行为在无 DOM 的 Node 里无法测试、U4 放行静态文件的条件没有收紧到可检验的范围，以及字符串扫描有误报和绕过。需求本身的方向（无框架、本地使用、`textContent`、不保存数据、只调用 `/chat`）是合理的，修正验证细节后即可实现。

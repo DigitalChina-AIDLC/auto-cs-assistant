@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示流程 · 汽车行业智能客服系统（10 分钟）</title>
+<style>
+  :root { --indigo:#3B22B8; --violet:#6842FF; --lav:#F4F1FF; --border:#DCD6F2; --teal:#0A6B74;
+          --teal-l:#E8F6F7; --pink:#C2185B; --pink-bg:#FDEEF5; --ink:#0F1226; --muted:#5B6075; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"微软雅黑","Microsoft YaHei",sans-serif; color:var(--ink); background:#FAFAFD; }
+  header { padding:36px 48px 28px; background:linear-gradient(120deg,#E9DDFF,#C9C3FF 60%,#B7C7FF); }
+  header h1 { margin:0; color:var(--violet); font-size:30px; }
+  header p { margin:8px 0 0; color:var(--indigo); }
+  main { max-width:1180px; margin:0 auto; padding:28px 48px 60px; }
+  h2 { font-size:20px; margin:32px 0 12px; display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:28px; height:10px; border-radius:6px; background:linear-gradient(90deg,var(--violet),#C33BD8); }
+  .bar { display:flex; height:34px; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
+  .bar div { display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--border); }
+  th { background:var(--indigo); color:#fff; text-align:left; padding:9px 10px; font-size:13px; }
+  td { padding:9px 10px; border-top:1px solid var(--border); font-size:13px; vertical-align:top; line-height:1.6; }
+  tr:nth-child(even) td { background:#FBFAFF; }
+  .t { white-space:nowrap; color:var(--violet); font-weight:bold; }
+  .ai { display:inline-block; background:var(--pink); color:#fff; border-radius:10px; padding:0 8px; font-size:11px; margin-right:4px; }
+  .tag { display:inline-block; background:var(--lav); color:var(--indigo); border:1px solid var(--border); border-radius:10px; padding:0 8px; font-size:11px; margin:2px 2px 0 0; }
+  .card { background:#fff; border:1px solid var(--border); border-left:5px solid var(--violet); padding:14px 18px; margin:10px 0; }
+  .card.teal { border-left-color:var(--teal); }
+  .card.pink { border-left-color:var(--pink); background:var(--pink-bg); }
+  code { background:#F2F2F4; padding:1px 5px; border-radius:4px; font-size:12px; }
+  a { color:var(--violet); }
+  ol li, ul li { margin:4px 0; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>演示流程：10 分钟讲解 + 现场 Demo</h1>
+  <p>汽车行业智能客服系统 · 车主安全分诊助手 ｜ 配套 PPT：<a href="汽车行业智能客服系统-AI-DLC演示.pptx">汽车行业智能客服系统-AI-DLC演示.pptx</a>（13 页，含讲稿备注）</p>
+</header>
+<main>
+
+<h2>时间分配</h2>
+<div class="bar">
+  <div style="width:10%;background:#3B22B8">意图 1′</div>
+  <div style="width:20%;background:#6842FF">需求与业务模块 2′</div>
+  <div style="width:30%;background:#3B22B8">分阶段构建 3′</div>
+  <div style="width:15%;background:#0A6B74">发布与运维 1.5′</div>
+  <div style="width:10%;background:#C2185B">Demo 1′</div>
+  <div style="width:15%;background:#6842FF">总结 1.5′</div>
+</div>
+
+<h2>演示前 10 分钟检查</h2>
+<div class="card teal">
+<ol>
+  <li>浏览器打开 <a href="http://184.192.137.159:8000/">http://184.192.137.159:8000/</a>，登录页能看到演示密码。</li>
+  <li>在项目根目录运行冒烟测试：<code>python eval-out/run_demo_smoke.py</code>，期望 8/8 通过。</li>
+  <li>清空三个演示账号的聊天记录：<code>python eval-out/reset_history.py</code>。</li>
+  <li><b>不要重新部署</b>：每次部署都会换实例并清空对话记录。</li>
+  <li>PPT 放映模式打开备注（演讲者视图）；第 10 页 Demo 时切到浏览器。</li>
+</ol>
+</div>
+
+<h2>逐段讲解稿</h2>
+<table>
+<tr><th style="width:90px">时间</th><th style="width:70px">PPT</th><th>讲什么</th><th style="width:300px">拿出的证据</th></tr>
+<tr><td class="t">0:00–0:10</td><td>1 封面</td><td>主机厂客服中心的车主安全分诊助手；用 Kiro AI-DLC 从客户资料包做到 AWS 上可登录演示。四个数字：14/14 阶段审批、6 个 Unit、474 个测试、黄金集 20/20。</td><td>—</td></tr>
+<tr><td class="t">0:10–1:00</td><td>2 意图</td><td>为谁（车主、坐席、救援调度）；本轮做什么 / 不做什么；一句话 Intent 和成功标准（红线召回 100%、PII 0）。范围是需求阶段 Q2 当场决定的。<br><span class="ai">AI</span>通读资料包 12 份文件，整理意图与范围草案。</td><td><a href="design/01-需求/requirements.md">requirements.md</a>「意图分析」「不在范围内」<br><a href="data%20input/00-客户需求说明.md">客户需求说明</a></td></tr>
+<tr><td class="t">1:00–2:00</td><td>3 需求</td><td>11 组功能需求（Given/When/Then）、8 条 NFR；5 条红线（召回 100%、红线不读车况、隐私、租户隔离、高风险操作二次确认）。<b>真实片段</b>：AI 问部署区域，给 4 个选项和影响，团队选 X：us-east-1。<br><span class="ai">AI</span>提炼需求并标来源；对资料没写清的 5 处出澄清题。</td><td><a href="design/01-需求/requirements-analysis-questions.md">requirements-analysis-questions.md</a>（Q1–Q5，含每题答案）</td></tr>
+<tr><td class="t">2:00–3:00</td><td>4 拆分</td><td>6 个 Unit 及依赖图：U4 对话服务依赖 U1 规则、U2 工具（MCP）、U3 知识库；5 个可拆解任务 T1–T5 对应到 Unit；团队定了两个可部署服务经 Gateway 走 MCP。</td><td><a href="design/03-单元拆分/unit-of-work-dependency.md">unit-of-work-dependency.md</a>（mermaid 依赖图）<br><a href="design/03-单元拆分/unit-of-work-story-map.md">story-map</a></td></tr>
+<tr><td class="t">3:00–3:45</td><td>5 全流程</td><td>14 个阶段每一步的决定；审计数字：38 次人工发言、15 次打回返工、39 次子 agent 调度、29 轮评审、111 次 sensor 检查。</td><td><a href="design/00-流程记录/aidlc-state.md">aidlc-state.md</a> · <a href="design/00-流程记录/audit/">audit/</a></td></tr>
+<tr><td class="t">3:45–4:30</td><td>6 设计 + ADR</td><td>每个 Unit 的功能设计、NFR 设计、基础设施设计；<b>ADR-001</b>：代码编排对话流程，模型只做意图抽取和措辞（否决 Supervisor 自主编排，因为不可复现）。评审抓到 U6 Critical。</td><td><a href="design/02-领域设计/decisions.md">decisions.md</a>（ADR-001 至 005）<br><a href="design/04-单元设计/u4-conversation/">u4-conversation/</a></td></tr>
+<tr><td class="t">4:30–5:15</td><td>7 代码测试</td><td>以 U4 为例：计划审批 → 代码 + 92 个测试 → 2 轮独立评审修 2 个 Major → 检查点 <code>pytest</code> 380 passed（verified）。<b>Loop-back</b>：黄金集 14/20 → 回到 U1、U4 修根因 → 20/20、红线召回 12/12。</td><td><a href="design/04-单元设计/u4-conversation/code-generation/code-summary.md">code-summary.md</a> · <a href="design/04-单元设计/u4-conversation/code-generation/reviews/">reviews/</a><br><a href="design/05-构建测试/test-results.md">test-results.md</a>「Loop-Back Log」</td></tr>
+<tr><td class="t">5:15–6:00</td><td>8 AI 能力</td><td>五层：运行时模型（Nova Lite 混合意图 + 润色事实校验）、<b>知识库</b>（Bedrock KB + S3 Vectors + Titan V2，13 条条款）、<b>MCP 工具</b>（AgentCore Gateway：get_vehicle / get_vehicle_status / open_case）、安全与记忆（Guardrails、AgentCore Memory）、开发侧 <b>Skill</b>（Kiro AI-DLC、agent 角色、sensors、hooks）。</td><td><a href="design/04-单元设计/u4-conversation/infrastructure-design/infrastructure-specification.md">infrastructure-specification.md</a><br><a href="data%20input/03-业务规则与接口/MCP工具定义.json">MCP工具定义.json</a> · <a href="data%20input/02-知识库/">知识库</a></td></tr>
+<tr><td class="t">6:00–7:30</td><td>9 发布运维</td><td>CodePipeline 七段：Source → Check → Build → DeployDev → EvalDev → Approve（人工）→ DeployProd（AgentCore）。部署中真实发生：Anthropic 不可用改 Nova、Gateway 工具名前缀修复。告警表每条对应 Unit 和 NFR/ADR；追溯链：禁用短语告警 → U4 监控设计 → NFR1.2 → ADR-002 → composer.py。如实说明：现场演示按 workshop 要求简化为单台 EC2。</td><td><a href="design/06-运维/cd-config.md">cd-config.md</a> · <a href="design/06-运维/deployment-log.md">deployment-log.md</a><br><a href="design/04-单元设计/u4-conversation/infrastructure-design/monitoring-design.md">monitoring-design.md</a></td></tr>
+<tr><td class="t">7:30–8:30</td><td>10 Demo</td><td>切到浏览器，按下面的 Demo 脚本操作。</td><td>演示地址</td></tr>
+<tr><td class="t">8:30–10:00</td><td>11 总结</td><td>一句话：人定规则，AI 产出，每个结论都有证据。FDE 结合点（进场第一天出澄清题、黄金集当验收、端口适配器换真实接口、评审材料直接复用）；FDE 团队能力（<b>请按团队实际补充</b>）。</td><td><a href="AI-DLC交付成果分析.html">AI-DLC交付成果分析.html</a></td></tr>
+<tr><td class="t">备用</td><td>12–13</td><td>Thanks 页；附录优缺点与上生产路线，答辩被问到时翻出。</td><td>—</td></tr>
+</table>
+
+<h2>Demo 脚本（7:30–8:30，每步 10–15 秒）</h2>
+<table>
+<tr><th style="width:40px">#</th><th>操作</th><th>看点</th><th style="width:220px">AI 能力</th></tr>
+<tr><td>1</td><td>登录页选 <b>王女士</b>（密码已显示）→ 选 SUV → 点提示语“仪表亮了个黄色发动机图案的灯”→ 发送</td><td>黄色风险、车况抓取时刻和电压、建议到店；语气自然</td><td><span class="tag">意图识别</span><span class="tag">知识库条款</span><span class="tag">车况工具</span></td></tr>
+<tr><td>2</td><td>追问“会不会很严重”→“附近的4S店在哪”→“上海浦东”</td><td>多轮追问不重复；按区列出门店</td><td><span class="tag">会话记忆</span><span class="tag">答复润色</span></td></tr>
+<tr><td>3</td><td>换 <b>赵先生</b> 登录，说“刹车踩下去很软”→“帮我叫救援”→“我在松江区广富林路”</td><td>RED 标记 + 固定安全话术，不读车况；先要区县再登记救援工单，不承诺到达时间</td><td><span class="tag">红线由代码判定</span><span class="tag">open_case</span></td></tr>
+<tr><td>4</td><td>换回 <b>王女士</b></td><td>刚才的对话还在，可接着继续</td><td><span class="tag">对话保存</span></td></tr>
+<tr><td>5</td><td>换 <b>张女士</b>，查询王女士的车</td><td>统一回复“未找到可访问的车辆”，不暴露是否存在</td><td><span class="tag">租户隔离</span><span class="tag">脱敏</span></td></tr>
+<tr><td>6</td><td>点任一答复，看右侧“本轮处理详情”</td><td>风险判定、引用条款、工具调用、工单回执、脱敏 trace</td><td><span class="tag">可复盘 trace</span></td></tr>
+</table>
+<div class="card pink">
+  <b>如实说明：</b>演示机（单台 EC2）上，知识库检索和 MCP 工具以进程内方式运行同一套代码，模型调用 Amazon Bedrock（Nova Lite）；Bedrock Knowledge Bases 与 AgentCore Gateway 的接法在 dev 环境部署并冒烟通过过，按 workshop 要求简化后已清理。<br>
+  <b>应急：</b>网络慢时页面显示已等待秒数，12 秒无响应自动重试一次；页面打不开时用 PPT 第 10 页讲流程，并展示 <a href="design/06-运维/smoke-test-results.md">smoke-test-results.md</a>。
+</div>
+
+<h2>可能被问到的问题</h2>
+<ul>
+  <li><b>为什么不让模型自主调用工具？</b> 黄金集要求红线回合不读车况、咨询不建单且结果可复现，见 ADR-001。</li>
+  <li><b>在线评测只有 8/20？</b> 账户不能用 Claude，Nova 意图识别不稳定；现在规则优先、模型兜底，离线 20/20。生产模型选型是下一步工作。</li>
+  <li><b>AI-DLC 的成本？</b> 704 分钟、15 次打回；换来每个决定和返工都有记录。小改动可以选更轻的 scope。</li>
+  <li><b>如何上生产？</b> 新建一项 AI-DLC 工作，基于现有代码继续：Cognito 登录、DynamoDB、真实 ISV 对接、恢复告警和 prod 审批（PPT 第 13 页）。</li>
+</ul>
+</main>
+</body>
+</html>
