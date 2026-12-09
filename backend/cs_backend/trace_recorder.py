@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import sys
 import threading
 import uuid
 from datetime import datetime, timedelta
@@ -82,11 +83,19 @@ class TraceRecorder:
         )
 
     def write(self, trace: TurnTrace, now: datetime) -> None:
+        json_line = trace.model_dump_json()
+        # FR12：每回合同一行 JSON 同时写标准输出（云上由容器日志收集）。
+        # 必须在日志目录检查之前，目录未配置时标准输出仍有这一行；失败只记异常类型。
+        try:
+            sys.stdout.write(json_line + "\n")
+            sys.stdout.flush()
+        except (OSError, ValueError) as exc:
+            logger.error("trace stdout failed: %s", type(exc).__name__)
         if self._log_dir is None:
             return
         day = to_beijing(now)
         path = self._log_dir / f"turns-{day:%Y%m%d}.jsonl"
-        line = trace.model_dump_json() + "\n"
+        line = json_line + "\n"
         try:
             with self._lock:
                 self._log_dir.mkdir(parents=True, exist_ok=True)

@@ -58,11 +58,19 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
+- NEVER 在公网部署生产模式（没有登录的 `APP_MODE=production`）。 (affirmed 2026-12-09)
+
+- NEVER 给运行角色授予 `us.amazon.nova-pro-v1:0` 之外的 Bedrock 模型权限。 (affirmed 2026-12-09)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
+
+- ALWAYS 公网部署只使用演示模式（`APP_MODE=demo`，模拟登录、合成数据）。 (affirmed 2026-12-09)
+
+- ALWAYS 把运行角色的 Bedrock 权限限制在 us-east-1 的单个模型 `us.amazon.nova-pro-v1:0`。 (affirmed 2026-12-09)
 
 ## Corrections
 

@@ -1,0 +1,10 @@
+# 与 backend/pyproject.toml 一致：行宽 100，规则集 E F W I B UP，忽略 E501。
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[lint.isort]
+known-first-party = ["cs_demo", "scripts"]

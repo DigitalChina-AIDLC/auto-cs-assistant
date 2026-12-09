@@ -6,5 +6,13 @@
     "scope": "fde-day1",
     "status": "complete",
     "request": "897f8ba1"
+  },
+  {
+    "uuid": "01a2589a-c50a-73ac-a101-73dbad837018",
+    "slug": "cloud-demo-deploy",
+    "dirName": "261209-cloud-demo-deploy",
+    "scope": "infra",
+    "status": "in-flight",
+    "request": "03b32bce"
   }
 ]

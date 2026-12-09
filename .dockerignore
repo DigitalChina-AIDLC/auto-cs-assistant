@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+backend/logs/
+aidlc/
+.kiro/
+evaluator/
+infra/
+cdk.out/
+**/__pycache__
+**/.ruff_cache
+**/.pytest_cache
+*.egg-info
