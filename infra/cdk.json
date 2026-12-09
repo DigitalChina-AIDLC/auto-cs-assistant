@@ -1,0 +1,8 @@
+{
+  "app": "python app.py",
+  "context": {
+    "modelId": "us.amazon.nova-lite-v1:0",
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-iam:minimizePolicies": true
+  }
+}

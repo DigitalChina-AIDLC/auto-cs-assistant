@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-demo-web",
+  "version": 1,
+  "writes": [
+    { "path": "web/demo/index.html" },
+    { "path": "web/demo/app.css" },
+    { "path": "web/demo/app.js" },
+    { "path": "web/demo/catalog.js" },
+    { "path": "src/autocs_conversation/auth.py" },
+    { "path": "src/autocs_conversation/api.py" },
+    { "path": "src/autocs_conversation/local_app.py" },
+    { "path": "tests/u4_conversation/test_api.py" },
+    { "path": "tests/u6_demo_web/__init__.py" },
+    { "path": "tests/u6_demo_web/conftest.py" },
+    { "path": "tests/u6_demo_web/js/helpers.js" },
+    { "path": "tests/u6_demo_web/js/logic.test.js" },
+    { "path": "tests/u6_demo_web/js/render.test.js" },
+    { "path": "tests/u6_demo_web/test_catalog.py" },
+    { "path": "tests/u6_demo_web/test_js.py" },
+    { "path": "tests/u6_demo_web/test_mount.py" },
+    { "path": "tests/u6_demo_web/test_static.py" }
+  ]
+}

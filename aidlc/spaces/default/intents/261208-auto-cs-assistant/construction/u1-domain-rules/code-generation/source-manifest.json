@@ -1,0 +1,29 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-domain-rules",
+  "version": 1,
+  "writes": [
+    { "path": "pyproject.toml" },
+    { "path": "src/autocs.egg-info/" },
+    { "path": "src/autocs_rules/__init__.py" },
+    { "path": "src/autocs_rules/py.typed" },
+    { "path": "src/autocs_rules/models.py" },
+    { "path": "src/autocs_rules/loader.py" },
+    { "path": "src/autocs_rules/access.py" },
+    { "path": "src/autocs_rules/privacy.py" },
+    { "path": "src/autocs_rules/safety.py" },
+    { "path": "src/autocs_rules/triage.py" },
+    { "path": "src/autocs_rules/routes.py" },
+    { "path": "src/autocs_rules/data/business_rules.json" },
+    { "path": "src/autocs_rules/data/redline_lexicon.json" },
+    { "path": "tests/u1_domain_rules/__init__.py" },
+    { "path": "tests/u1_domain_rules/conftest.py" },
+    { "path": "tests/u1_domain_rules/test_loader.py" },
+    { "path": "tests/u1_domain_rules/test_access.py" },
+    { "path": "tests/u1_domain_rules/test_privacy.py" },
+    { "path": "tests/u1_domain_rules/test_safety.py" },
+    { "path": "tests/u1_domain_rules/test_triage.py" },
+    { "path": "tests/u1_domain_rules/test_routes.py" },
+    { "path": "tests/u1_domain_rules/test_determinism.py" }
+  ]
+}

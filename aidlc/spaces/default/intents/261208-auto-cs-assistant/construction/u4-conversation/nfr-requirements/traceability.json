@@ -1,0 +1,15 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u4-conversation",
+  "upstream_ids": ["NFR1","NFR2","NFR3","NFR4","NFR5","NFR6","NFR7","NFR8"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "security-requirements.md NFR1.1, NFR1.2, NFR1.3" },
+    { "id": "NFR2", "status": "OK", "target": "reliability-requirements.md NFR2.1 to NFR2.6" },
+    { "id": "NFR3", "status": "OK", "target": "security-requirements.md NFR3.1, NFR3.2, NFR3.3" },
+    { "id": "NFR4", "status": "OK", "target": "security-requirements.md NFR4.1 to NFR4.4; scalability-requirements.md NFR4.5 to NFR4.8" },
+    { "id": "NFR5", "status": "OK", "target": "security-requirements.md NFR5.1, NFR5.2, NFR5.3" },
+    { "id": "NFR6", "status": "OK", "target": "observability-requirements.md NFR6.1 to NFR6.7" },
+    { "id": "NFR7", "status": "OK", "target": "performance-requirements.md NFR7.1 to NFR7.6" },
+    { "id": "NFR8", "status": "OK", "target": "reliability-requirements.md NFR8.1, NFR8.2" }
+  ]
+}

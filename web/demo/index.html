@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽车行业智能客服系统</title>
+<link rel="stylesheet" href="app.css?v=20261209g">
+<script src="catalog.js?v=20261209g" defer></script>
+<script src="app.js?v=20261209g" defer></script>
+</head>
+<body>
+<header class="brandbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">CS</div>
+    <div>
+      <h1>汽车行业智能客服系统</h1>
+      <p class="tagline">AI 车主服务助手 · 安全红线优先 · 故障分诊与自助指导 · 转人工与道路救援</p>
+    </div>
+  </div>
+  <div class="brand-actions">
+    <span id="user-bar" class="user-bar hidden">
+      <span id="user-name" class="user-name"></span>
+      <button id="logout" type="button" class="ghost">退出登录</button>
+    </span>
+    <button id="new-session" type="button" class="ghost">开始新会话</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side" aria-label="用户与车辆">
+    <section class="card">
+      <h2>当前用户</h2>
+      <label class="field" id="identity-field">切换用户
+        <select id="identity"></select>
+      </label>
+      <div id="profile" class="profile"></div>
+    </section>
+    <section class="card">
+      <h2>咨询车辆</h2>
+      <label class="field">选择车辆
+        <select id="vehicle"></select>
+      </label>
+      <div id="my-vehicles" class="vehicle-list"></div>
+    </section>
+  </aside>
+
+  <section class="chat card" aria-label="聊天区">
+    <div id="chat-log" class="chat-log"></div>
+    <div class="welcome" id="welcome">
+      <h3>您好，我是您的用车服务助手</h3>
+      <ul class="tips">
+        <li>请先在左侧选择要咨询的车辆，我会结合车辆档案和车况给出建议。</li>
+        <li>描述故障时，尽量说明仪表灯的颜色、图标和发生场景。</li>
+        <li>遇到冒烟、刹车失灵、红色警告灯等情况，请先靠边停车、打开双闪、人员撤离，必要时拨打 120 / 119。</li>
+        <li>需要人工客服或道路救援时，直接告诉我即可。</li>
+      </ul>
+    </div>
+    <div class="suggest-head">试试这样问（点击填入输入框，再点“发送”）：</div>
+    <div id="suggestions" class="suggestions"></div>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <div id="status-line" class="status-line"></div>
+    <div class="input-row">
+      <textarea id="msg-input" rows="2" placeholder="请描述您遇到的问题，例如：仪表亮了个黄色的灯，车还能开吗？（点击“发送”或按 Ctrl+回车发送）"></textarea>
+      <button id="send-btn" type="button">发送</button>
+    </div>
+  </section>
+
+  <aside class="detail card" aria-label="详情面板">
+    <h2>本轮处理详情</h2>
+    <p class="detail-hint">点击左侧任一条答复，可查看那一轮的风险等级、引用条款和工单回执。</p>
+    <h3>判定结果</h3>
+    <div id="detail-result"></div>
+    <h3>引用条款</h3>
+    <div id="detail-citations"></div>
+    <h3>工单回执</h3>
+    <div id="detail-receipt"></div>
+    <details class="trace-panel">
+      <summary>处理过程（trace）</summary>
+      <div id="detail-trace"></div>
+    </details>
+  </aside>
+</main>
+</body>
+</html>

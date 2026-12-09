@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: autocs
+Version: 0.1.0
+Summary: 汽车客服助手：确定性规则库（U1 autocs_rules）
+Requires-Python: >=3.12
+Requires-Dist: pydantic<3,>=2.7
+Requires-Dist: mcp<2,>=1.2
+Requires-Dist: pyjwt[crypto]>=2.8
+Requires-Dist: strands-agents
+Requires-Dist: starlette
+Requires-Dist: uvicorn
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
+Requires-Dist: mypy>=1.10; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
+Provides-Extra: aws
+Requires-Dist: boto3>=1.34; extra == "aws"
+Requires-Dist: redis>=5; extra == "aws"

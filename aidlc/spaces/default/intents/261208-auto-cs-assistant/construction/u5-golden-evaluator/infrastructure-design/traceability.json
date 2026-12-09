@@ -1,0 +1,20 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-golden-evaluator",
+  "upstream_ids": ["NFR1.1","NFR2.1","NFR3.1","NFR3.2","NFR3.3","NFR4.1","NFR5.1","NFR5.2","NFR6.1","NFR7.1","NFR8.1","NFR8.2","NFR8.3"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "cicd-pipeline.md stages 7 and 8" },
+    { "id": "NFR2.1", "status": "OK", "target": "cicd-pipeline.md stages 7 and 8 three repeats" },
+    { "id": "NFR3.1", "status": "OK", "target": "cicd-pipeline.md stage 3 masking unit tests and delivery section" },
+    { "id": "NFR3.2", "status": "OK", "target": "cicd-pipeline.md stage 6 package content check and dataset source section" },
+    { "id": "NFR3.3", "status": "OK", "target": "cicd-pipeline.md stages 7 and 8 pass criteria on pii_leaks and cross_tenant_disclosures" },
+    { "id": "NFR4.1", "status": "N/A", "target": "identity built from setup.actor_id in code; no infrastructure needed" },
+    { "id": "NFR5.1", "status": "N/A", "target": "tool allow-list checked in code; no infrastructure needed" },
+    { "id": "NFR5.2", "status": "N/A", "target": "telemetry attempts read from the fixture in code; no infrastructure needed" },
+    { "id": "NFR6.1", "status": "OK", "target": "cicd-pipeline.md stage 3 trace unit tests and exit code handling section" },
+    { "id": "NFR7.1", "status": "N/A", "target": "latency percentiles computed in code; no infrastructure needed" },
+    { "id": "NFR8.1", "status": "OK", "target": "cicd-pipeline.md stage 3 offline unit tests" },
+    { "id": "NFR8.2", "status": "OK", "target": "cicd-pipeline.md stage 8 live evaluation with degraded-run check" },
+    { "id": "NFR8.3", "status": "OK", "target": "cicd-pipeline.md stage 3 assertion unit tests" }
+  ]
+}

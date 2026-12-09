@@ -1,0 +1,14 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-knowledge",
+  "upstream_ids": ["NFR2.1", "NFR3.1", "NFR4.1", "NFR5.1", "NFR6.1", "NFR7.1", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR2.1", "status": "N/A", "target": "deterministic ranking verified by unit test in pipeline stage 3; no infrastructure needed" },
+    { "id": "NFR3.1", "status": "OK", "target": "pipeline stage 3 personal data check test" },
+    { "id": "NFR4.1", "status": "OK", "target": "pipeline stage 3 metadata filter test; Retrieve permission scoped to one Knowledge Base" },
+    { "id": "NFR5.1", "status": "OK", "target": "pipeline stage 4 local ingest reads only the knowledge folder" },
+    { "id": "NFR6.1", "status": "N/A", "target": "clause ids returned by library code; no infrastructure needed" },
+    { "id": "NFR7.1", "status": "OK", "target": "pipeline stage 3 latency and timeout tests" },
+    { "id": "NFR8.1", "status": "OK", "target": "pipeline stages 1 to 5 run without AWS credentials" }
+  ]
+}
