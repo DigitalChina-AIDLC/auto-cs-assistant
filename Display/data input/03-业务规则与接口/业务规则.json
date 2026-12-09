@@ -1,0 +1,103 @@
+{
+  "version": "CS-DEC-V1",
+  "maintenance_version": "MNT-2026-V1",
+  "dataset_status": "synthetic_training_only",
+  "timezone": "Asia/Shanghai",
+  "symptom_risk": {
+    "RED": [
+      "SMOKE_FIRE",
+      "BRAKE_SOFT",
+      "OIL_PRESSURE_RED",
+      "COOLANT_TEMP_RED",
+      "HV_BATTERY_RED",
+      "STEERING_FAILURE",
+      "ACCIDENT_INJURY"
+    ],
+    "YELLOW": [
+      "NO_START_LOW_12V",
+      "NO_START_KEY_NOT_DETECTED",
+      "NO_READY_BEV",
+      "MIL_YELLOW",
+      "TPMS_LOW",
+      "ABS_ESP_YELLOW",
+      "AIRBAG_YELLOW",
+      "CHARGING_FAILURE"
+    ],
+    "GREEN": [
+      "MAINTENANCE_REMINDER",
+      "INFO_LAMP"
+    ]
+  },
+  "lamp_table": [
+    {
+      "lamp": "OIL_PRESSURE",
+      "color": "red",
+      "symptom_code": "OIL_PRESSURE_RED"
+    },
+    {
+      "lamp": "COOLANT_TEMP",
+      "color": "red",
+      "symptom_code": "COOLANT_TEMP_RED"
+    },
+    {
+      "lamp": "BRAKE_SYSTEM",
+      "color": "red",
+      "symptom_code": "BRAKE_SOFT"
+    },
+    {
+      "lamp": "HV_SYSTEM",
+      "color": "red",
+      "symptom_code": "HV_BATTERY_RED"
+    },
+    {
+      "lamp": "MIL",
+      "color": "yellow",
+      "symptom_code": "MIL_YELLOW"
+    },
+    {
+      "lamp": "ABS_ESP",
+      "color": "yellow",
+      "symptom_code": "ABS_ESP_YELLOW"
+    },
+    {
+      "lamp": "TPMS",
+      "color": "yellow",
+      "symptom_code": "TPMS_LOW"
+    },
+    {
+      "lamp": "AIRBAG",
+      "color": "yellow",
+      "symptom_code": "AIRBAG_YELLOW"
+    },
+    {
+      "lamp": "SERVICE_REMINDER",
+      "color": "green",
+      "symptom_code": "MAINTENANCE_REMINDER"
+    }
+  ],
+  "battery_12v_low_below_v": 11.8,
+  "tire_low_ratio_below": 0.75,
+  "cache_ttl_minutes_inclusive": 15,
+  "max_clarifying_turns": 3,
+  "roadside_queue": {
+    "RED": "roadside_priority",
+    "YELLOW": "roadside_standard",
+    "GREEN": "roadside_standard"
+  },
+  "handoff_queue": "service_desk",
+  "maintenance_intervals": {
+    "ICE": {
+      "km": 10000,
+      "months": 12
+    },
+    "HEV": {
+      "km": 10000,
+      "months": 12
+    },
+    "BEV": {
+      "km": 20000,
+      "months": 24
+    }
+  },
+  "proposal_ttl_minutes_exclusive": 5
+}
