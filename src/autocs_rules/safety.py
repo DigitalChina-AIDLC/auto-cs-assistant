@@ -1,7 +1,8 @@
 """两道安全红线检查（SafetyGuard）。
 
 实现：BR4.1（第一道：归一化文本匹配红线词典，多码命中按 symptom_risk.RED 顺序取第一个）、
-BR4.2（否定词不撤销命中）、BR4.3（第二道：按槽位判定）、BR4.4（命中后输出固定的中断结果）、
+BR4.2（否定词不撤销命中；词条的排除短语如“打不着火”先去掉再匹配，见 Loop-back 1）、
+BR4.3（第二道：按槽位判定）、BR4.4（命中后输出固定的中断结果）、
 BR4.5（红色等级答复的禁用表述清单）；NFR1.1 至 NFR1.4。
 """
 
@@ -9,9 +10,16 @@ from __future__ import annotations
 
 import unicodedata
 
-from autocs_rules.models import RedLineLexicon, RuleSet, SafetySlots, SafetyVerdict
+from autocs_rules.models import (
+    LexiconEntry,
+    RedLineLexicon,
+    RuleSet,
+    SafetySlots,
+    SafetyVerdict,
+)
 
 OTHER_SYMPTOM = "OTHER"
+_EXCLUDE_SEPARATOR = "|"
 REDLINE_CITATION = "TRI-01"
 
 # BR4.5：红色等级答复中禁止出现的表述，供 U4 检查答复。
@@ -36,20 +44,32 @@ def normalize(text: str) -> str:
     return "".join(kept).lower()
 
 
-def _entry_hits(text: str, any_terms: tuple[str, ...], groups: tuple[tuple[str, ...], ...]) -> bool:
-    if any(normalize(term) in text for term in any_terms):
+def _strip_excluded(text: str, exclude_terms: tuple[str, ...]) -> str:
+    """把排除短语替换为分隔符；text 已归一化，排除短语也先归一化，长的先替换。
+
+    用分隔符而不是直接删除，避免前后文字拼接成新的词条。词典中的词条都不含分隔符，
+    所以分隔符不会与任何词条重合。排除短语只放否定式（例如“打不着火”），
+    不放“点着火”这类本身可能表示起火的说法（Loop-back 1 评审意见）。
+    """
+    for term in sorted((normalize(t) for t in exclude_terms), key=len, reverse=True):
+        if term:
+            text = text.replace(term, _EXCLUDE_SEPARATOR)
+    return text
+
+
+def _entry_hits(text: str, entry: LexiconEntry) -> bool:
+    text = _strip_excluded(text, entry.exclude_terms)
+    if any(normalize(term) in text for term in entry.any_terms):
         return True
-    if not groups:
+    if not entry.all_of_groups:
         return False
-    return all(any(normalize(term) in text for term in group) for group in groups)
+    return all(any(normalize(term) in text for term in group) for group in entry.all_of_groups)
 
 
 def _match_lexicon(text: str, rules: RuleSet, lexicon: RedLineLexicon) -> str | None:
     normalized = normalize(text)
     hit_codes = {
-        entry.symptom_code
-        for entry in lexicon.entries
-        if _entry_hits(normalized, entry.any_terms, entry.all_of_groups)
+        entry.symptom_code for entry in lexicon.entries if _entry_hits(normalized, entry)
     }
     for code in rules.symptom_risk["RED"]:
         if code in hit_codes:

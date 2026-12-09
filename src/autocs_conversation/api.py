@@ -10,7 +10,7 @@ TurnResult 的 5 个字段）、NFR4.4 与 NFR5.3（部署模式请求带 now �
 from __future__ import annotations
 
 import uuid
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import datetime
 from typing import Any
 
@@ -43,6 +43,7 @@ def create_app(
     *,
     mode: str = "inprocess",
     extra_routes: Sequence[BaseRoute] = (),
+    public_check: Callable[[Scope], bool] | None = None,
 ) -> Starlette:
     async def chat(request: Request) -> Response:
         actor: ActorContext = request.scope[ACTOR_SCOPE_KEY]
@@ -79,7 +80,10 @@ def create_app(
         *extra_routes,
     ]
     return Starlette(
-        routes=routes, middleware=[Middleware(AuthMiddleware, authenticator=authenticator)]
+        routes=routes,
+        middleware=[
+            Middleware(AuthMiddleware, authenticator=authenticator, public_check=public_check)
+        ],
     )
 
 

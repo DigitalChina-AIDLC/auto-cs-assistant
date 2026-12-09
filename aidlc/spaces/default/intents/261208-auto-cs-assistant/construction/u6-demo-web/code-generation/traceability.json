@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-demo-web",
+  "upstream_ids": ["FR11.3","NFR7.1","NFR7.2","NFR7.3","NFR8.1","NFR3.1","NFR3.3","NFR3.2","NFR4.1","NFR4.2","NFR4.3","NFR5.1","NFR5.2","NFR6.1","NFR6.2"],
+  "coverage": [
+    { "id": "FR11.3", "status": "OK", "target": "web/demo/app.js" },
+    { "id": "NFR7.1", "status": "OK", "target": "tests/u6_demo_web/js/render.test.js" },
+    { "id": "NFR7.2", "status": "OK", "target": "tests/u6_demo_web/test_static.py" },
+    { "id": "NFR7.3", "status": "OK", "target": "tests/u6_demo_web/js/render.test.js" },
+    { "id": "NFR8.1", "status": "OK", "target": "tests/u6_demo_web/test_static.py" },
+    { "id": "NFR3.1", "status": "OK", "target": "tests/u6_demo_web/test_static.py" },
+    { "id": "NFR3.3", "status": "OK", "target": "web/demo/index.html" },
+    { "id": "NFR3.2", "status": "OK", "target": "web/demo/app.js" },
+    { "id": "NFR4.1", "status": "OK", "target": "web/demo/app.js" },
+    { "id": "NFR4.2", "status": "OK", "target": "src/autocs_conversation/local_app.py" },
+    { "id": "NFR4.3", "status": "OK", "target": "tests/u6_demo_web/test_static.py" },
+    { "id": "NFR5.1", "status": "OK", "target": "tests/u6_demo_web/test_static.py" },
+    { "id": "NFR5.2", "status": "OK", "target": "web/demo/app.js" },
+    { "id": "NFR6.1", "status": "OK", "target": "tests/u6_demo_web/js/render.test.js" },
+    { "id": "NFR6.2", "status": "OK", "target": "tests/u6_demo_web/js/logic.test.js" }
+  ]
+}

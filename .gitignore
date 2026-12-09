@@ -41,6 +41,13 @@ data/local/
 .DS_Store
 Thumbs.db
 
+# ===== CDK 和部署 =====
+cdk.out/
+infra/package-lock.json
+deploy/u4-conversation/inference.json
+cdk.out.source.zip
+eval-out/
+
 # BEGIN AI-DLC:gitignore
 # AI-DLC: local working files
 aidlc/active-space

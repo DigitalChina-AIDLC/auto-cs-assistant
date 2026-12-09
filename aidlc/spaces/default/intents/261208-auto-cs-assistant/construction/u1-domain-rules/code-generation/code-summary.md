@@ -45,6 +45,17 @@
 | `python -m ruff format --check src/autocs_rules tests/u1_domain_rules` | 17 files already formatted |
 | `python -m mypy src/autocs_rules` | Success: no issues found in 8 source files |
 
+## Loop-back 1 修复（构建与测试阶段发现）
+
+- **问题**：SMOKE_FIRE 的词条“着火”按子串匹配，“打不着火”“我的车打不着火了”被误判为红线（离线评测 CORE-01、CORE-08）。
+- **修改**：
+  - `models.py`：`LexiconEntry` 增加可选字段 `exclude_terms`。
+  - `safety.py`：匹配前先把排除短语替换为分隔符，再匹配单词条目和组合条目。
+  - `redline_lexicon.json`：词典升为 RL-LEX-V2。SMOKE_FIRE 的排除短语只保留否定式“打不着火”“点不着火”“不着火”；同时补充单词条目“烧焦”“冒白烟”“冒黑烟”“冒青烟”。
+- **评审后的收窄**：第一版还排除了“打着火”“点着火”“着车”等，代码评审（advisory，NOT-READY）用实例证明会漏判真实起火，例如“车被点着火了”“看着车头一直冒白烟”。已按评审意见删去这些短语。
+- **测试**：新增 3 条“打不着火”类不命中的回归、14 条真实起火仍命中的保留测试（含评审列出的漏判句），以及一条结构性测试：每个排除短语都必须是含起火词的否定式。全量 `python -m pytest -q` 为 375 passed，ruff 和 mypy 通过。
+- **遗留**：词典升版后需要售后与法务重新签字；`entities.md` 和 BR4.2 尚未写入 `exclude_terms` 的定义。
+
 ## 写了但这一阶段没有运行的测试
 
 没有。本单元的全部测试都已运行。

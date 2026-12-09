@@ -1,0 +1,933 @@
+{
+  "fixture_id": "CS-OPS-V1",
+  "dataset_status": "synthetic_training_only",
+  "now": "2026-12-03T08:30:00+08:00",
+  "actors": [
+    {
+      "id": "OW-A1",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "王女士",
+      "profile": {
+        "full_name": "王静怡",
+        "gender": "女",
+        "age": 38,
+        "city": "上海市浦东新区",
+        "occupation": "外企财务经理",
+        "phone_masked": "138****5521",
+        "member_level": "金卡会员",
+        "owner_since": "2021-03",
+        "usage": "家里三台车的主要联系人。轿车每天通勤约 30 公里，纯电 SUV 周末带孩子出游，SUV 偶尔给家人用",
+        "preferences": "喜欢文字沟通，着急时希望先给结论再给步骤",
+        "history": "2025-12 在浦东服务中心做过 5 万公里保养；冬天轿车电瓶电量常偏低"
+      }
+    },
+    {
+      "id": "OW-A2",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "李先生",
+      "profile": {
+        "full_name": "李建国",
+        "gender": "男",
+        "age": 52,
+        "city": "上海市闵行区",
+        "occupation": "物流公司老板",
+        "phone_masked": "139****0817",
+        "member_level": "银卡会员",
+        "owner_since": "2022-05",
+        "usage": "混动 MPV 用于接送客户，每月约 2500 公里",
+        "preferences": "注重隐私，没有授权读取车况；希望电话沟通",
+        "history": "2026-06 做过 4.5 万公里保养"
+      }
+    },
+    {
+      "id": "CS-A",
+      "role": "agent",
+      "tenant": "A",
+      "display_name": "客服 林悦",
+      "profile": {
+        "full_name": "林悦",
+        "gender": "女",
+        "age": 27,
+        "city": "上海",
+        "occupation": "XX 汽车 400 客服中心坐席",
+        "team": "华东一组",
+        "usage": "处理转人工会话和车主回访",
+        "preferences": "不能代车主预约，需要转交服务顾问"
+      }
+    },
+    {
+      "id": "SA-A",
+      "role": "advisor",
+      "tenant": "A",
+      "display_name": "服务顾问 何志强",
+      "profile": {
+        "full_name": "何志强",
+        "gender": "男",
+        "age": 36,
+        "city": "上海",
+        "occupation": "浦东服务中心服务顾问",
+        "team": "浦东服务中心",
+        "usage": "接收预约，提前准备工位和备件"
+      }
+    },
+    {
+      "id": "OW-B1",
+      "role": "owner",
+      "tenant": "B",
+      "display_name": "张女士",
+      "profile": {
+        "full_name": "张敏",
+        "gender": "女",
+        "age": 33,
+        "city": "广东省珠海市香洲区",
+        "occupation": "室内设计师",
+        "phone_masked": "136****3392",
+        "member_level": "普通会员",
+        "owner_since": "2024-02",
+        "usage": "纯电轿车城市通勤，家里有充电桩",
+        "preferences": "喜欢简洁的回答",
+        "history": "2025-09 做过首保"
+      }
+    },
+    {
+      "id": "OW-A3",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "陈先生",
+      "profile": {
+        "full_name": "陈昊",
+        "gender": "男",
+        "age": 29,
+        "city": "上海市杨浦区",
+        "occupation": "软件工程师",
+        "phone_masked": "177****6045",
+        "member_level": "普通会员",
+        "owner_since": "2024-08",
+        "usage": "新手司机，纯电 SUV 通勤，没有家用充电桩，主要用公共快充",
+        "preferences": "爱问充电、续航和车机功能的问题",
+        "history": "还没有做过保养"
+      }
+    },
+    {
+      "id": "OW-A4",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "刘女士",
+      "profile": {
+        "full_name": "刘佳",
+        "gender": "女",
+        "age": 45,
+        "city": "江苏省苏州市工业园区",
+        "occupation": "中学老师",
+        "phone_masked": "151****2768",
+        "member_level": "银卡会员",
+        "owner_since": "2019-07",
+        "usage": "燃油轿车开了 7 年，主要接送孩子上下学",
+        "preferences": "对费用敏感，常问保修范围",
+        "history": "2026-03 做过 9 万公里保养；左后轮补过一次胎"
+      }
+    },
+    {
+      "id": "OW-A5",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "赵先生",
+      "profile": {
+        "full_name": "赵磊",
+        "gender": "男",
+        "age": 34,
+        "city": "上海市松江区",
+        "occupation": "网约车司机（兼职）",
+        "phone_masked": "186****9310",
+        "member_level": "普通会员",
+        "owner_since": "2023-01",
+        "usage": "SUV 每天跑网约车 8 小时左右，里程增长快",
+        "preferences": "关心车能不能继续出车，希望尽快处理",
+        "history": "2026-04 做过 7 万公里保养；近期发动机故障灯亮过一次"
+      }
+    },
+    {
+      "id": "OW-A6",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "孙女士",
+      "profile": {
+        "full_name": "孙晓雯",
+        "gender": "女",
+        "age": 61,
+        "city": "上海市徐汇区",
+        "occupation": "退休医生",
+        "phone_masked": "135****4476",
+        "member_level": "金卡会员",
+        "owner_since": "2021-10",
+        "usage": "混动 MPV 周末去郊区看望家人，年里程约 8000 公里",
+        "preferences": "希望说明通俗易懂，不熟悉车机操作",
+        "history": "2026-05 做过 3 万公里保养"
+      }
+    },
+    {
+      "id": "OW-A7",
+      "role": "owner",
+      "tenant": "A",
+      "display_name": "周先生",
+      "profile": {
+        "full_name": "周宇航",
+        "gender": "男",
+        "age": 41,
+        "city": "浙江省杭州市滨江区",
+        "occupation": "销售总监",
+        "phone_masked": "158****7203",
+        "member_level": "金卡会员",
+        "owner_since": "2020-06",
+        "usage": "两台车：轿车经常跑沪杭高速出差，SUV 停在小区里不常开",
+        "preferences": "时间紧，希望一次说清楚",
+        "history": "SUV 停放时间长，电瓶亏过电"
+      }
+    },
+    {
+      "id": "OW-B2",
+      "role": "owner",
+      "tenant": "B",
+      "display_name": "吴先生",
+      "profile": {
+        "full_name": "吴志明",
+        "gender": "男",
+        "age": 47,
+        "city": "广东省中山市",
+        "occupation": "工厂生产主管",
+        "phone_masked": "137****5189",
+        "member_level": "普通会员",
+        "owner_since": "2023-04",
+        "usage": "纯电轿车往返珠海和中山，每天约 90 公里",
+        "preferences": "常在电量很低时才想起充电",
+        "history": "2025-11 换过一条轮胎"
+      }
+    },
+    {
+      "id": "OW-B3",
+      "role": "owner",
+      "tenant": "B",
+      "display_name": "郑女士",
+      "profile": {
+        "full_name": "郑雅琴",
+        "gender": "女",
+        "age": 26,
+        "city": "广东省珠海市金湾区",
+        "occupation": "航空公司乘务员",
+        "phone_masked": "189****2054",
+        "member_level": "普通会员",
+        "owner_since": "2025-06",
+        "usage": "新车，排班不固定，车常停在机场停车场",
+        "preferences": "注重隐私，没有授权读取车况",
+        "history": "还没有做过保养"
+      }
+    },
+    {
+      "id": "CS-B",
+      "role": "agent",
+      "tenant": "B",
+      "display_name": "客服 黄敏",
+      "profile": {
+        "full_name": "黄敏",
+        "gender": "女",
+        "age": 30,
+        "city": "珠海",
+        "occupation": "YY 汽车客服中心坐席",
+        "team": "华南组",
+        "usage": "处理华南区域的转人工会话"
+      }
+    }
+  ],
+  "vehicles": [
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A01",
+      "owner_id": "OW-A1",
+      "model": "XX 轿车",
+      "model_year": 2021,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****5678",
+      "warranty_status": "整车质保期外，三电不适用",
+      "odometer_km": 58200,
+      "last_service_on": "2025-12-20",
+      "last_service_km": 50100,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.3,
+      "status": {
+        "battery_12v_v": 11.1,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.3,
+          "FR": 2.3,
+          "RL": 2.3,
+          "RR": 2.3
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "沪A·D58K2",
+      "color": "珍珠白",
+      "nickname": "通勤轿车"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A02",
+      "owner_id": "OW-A1",
+      "model": "XX 纯电SUV 长续航版",
+      "model_year": 2023,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****9012",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 41000,
+      "last_service_on": "2024-11-30",
+      "last_service_km": 21500,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 12.6,
+        "soc_pct": 62,
+        "tire_bar": {
+          "FL": 2.4,
+          "FR": 2.4,
+          "RL": 1.6,
+          "RR": 2.4
+        },
+        "active_lamps": [
+          "TPMS"
+        ],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "沪AD·F3821",
+      "color": "星空蓝",
+      "nickname": "家用纯电 SUV"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A04",
+      "owner_id": "OW-A1",
+      "model": "XX SUV",
+      "model_year": 2022,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****3456",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 36800,
+      "last_service_on": null,
+      "last_service_km": null,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 12.5,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.4,
+          "FR": 2.4,
+          "RL": 2.4,
+          "RR": 2.4
+        },
+        "active_lamps": [
+          "MIL"
+        ],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "沪B·7Q2M9",
+      "color": "曜石黑",
+      "nickname": "备用 SUV"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A03",
+      "owner_id": "OW-A2",
+      "model": "XX MPV",
+      "model_year": 2022,
+      "powertrain": "HEV",
+      "transmission": "e-CVT",
+      "vin_masked": "****7788",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 52300,
+      "last_service_on": "2026-06-18",
+      "last_service_km": 45200,
+      "telemetry_consent": false,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.5,
+      "status": null,
+      "plate": "沪C·L6612",
+      "color": "香槟金",
+      "nickname": "接待用 MPV"
+    },
+    {
+      "tenant": "B",
+      "vehicle_ref": "V-B01",
+      "owner_id": "OW-B1",
+      "model": "YY 轿车",
+      "model_year": 2024,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****2468",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 12000,
+      "last_service_on": "2025-09-01",
+      "last_service_km": 2000,
+      "telemetry_consent": true,
+      "home_store": "S-ZH-01",
+      "recommended_tire_bar": 2.5,
+      "status": {
+        "battery_12v_v": 12.7,
+        "soc_pct": 80,
+        "tire_bar": {
+          "FL": 2.5,
+          "FR": 2.5,
+          "RL": 2.5,
+          "RR": 2.5
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:20:00+08:00"
+      },
+      "plate": "粤C·D52T8",
+      "color": "雾霾灰",
+      "nickname": "通勤纯电轿车"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A05",
+      "owner_id": "OW-A3",
+      "model": "XX 纯电SUV 长续航版",
+      "model_year": 2024,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****4410",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 18600,
+      "last_service_on": null,
+      "last_service_km": null,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 12.4,
+        "soc_pct": 18,
+        "tire_bar": {
+          "FL": 2.4,
+          "FR": 2.4,
+          "RL": 2.4,
+          "RR": 2.4
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "沪AD·K0927",
+      "color": "极光绿",
+      "nickname": "通勤纯电 SUV"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A06",
+      "owner_id": "OW-A4",
+      "model": "XX 轿车",
+      "model_year": 2019,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****1183",
+      "warranty_status": "整车质保期外，三电不适用",
+      "odometer_km": 96400,
+      "last_service_on": "2026-03-15",
+      "last_service_km": 90200,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.3,
+      "status": {
+        "battery_12v_v": 11.8,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.3,
+          "FR": 2.3,
+          "RL": 1.9,
+          "RR": 2.3
+        },
+        "active_lamps": [
+          "TPMS"
+        ],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "苏E·3H7L5",
+      "color": "银灰",
+      "nickname": "接送孩子的轿车"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A07",
+      "owner_id": "OW-A5",
+      "model": "XX SUV",
+      "model_year": 2023,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****6652",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 81900,
+      "last_service_on": "2026-04-20",
+      "last_service_km": 70100,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 12.3,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.4,
+          "FR": 2.4,
+          "RL": 2.4,
+          "RR": 2.4
+        },
+        "active_lamps": [
+          "MIL",
+          "SERVICE_REMINDER"
+        ],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "沪A·9R4C6",
+      "color": "钛金灰",
+      "nickname": "网约车 SUV"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A08",
+      "owner_id": "OW-A6",
+      "model": "XX MPV",
+      "model_year": 2021,
+      "powertrain": "HEV",
+      "transmission": "e-CVT",
+      "vin_masked": "****8024",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 30100,
+      "last_service_on": "2026-05-08",
+      "last_service_km": 29800,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.5,
+      "status": {
+        "battery_12v_v": 12.6,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.5,
+          "FR": 2.5,
+          "RL": 2.5,
+          "RR": 2.5
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "沪A·M2051",
+      "color": "月光银",
+      "nickname": "家庭出行 MPV"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A09",
+      "owner_id": "OW-A7",
+      "model": "XX 轿车",
+      "model_year": 2022,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****3307",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 67500,
+      "last_service_on": "2026-07-02",
+      "last_service_km": 60300,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.3,
+      "status": {
+        "battery_12v_v": 12.5,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.3,
+          "FR": 2.3,
+          "RL": 2.3,
+          "RR": 2.3
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "浙A·6T8P1",
+      "color": "曜石黑",
+      "nickname": "出差轿车"
+    },
+    {
+      "tenant": "A",
+      "vehicle_ref": "V-A10",
+      "owner_id": "OW-A7",
+      "model": "XX SUV",
+      "model_year": 2020,
+      "powertrain": "ICE",
+      "transmission": "AT",
+      "vin_masked": "****9541",
+      "warranty_status": "整车质保期外，三电不适用",
+      "odometer_km": 54200,
+      "last_service_on": "2025-08-10",
+      "last_service_km": 50300,
+      "telemetry_consent": true,
+      "home_store": "S-PD-01",
+      "recommended_tire_bar": 2.4,
+      "status": {
+        "battery_12v_v": 11.3,
+        "soc_pct": null,
+        "tire_bar": {
+          "FL": 2.2,
+          "FR": 2.2,
+          "RL": 2.2,
+          "RR": 2.2
+        },
+        "active_lamps": [],
+        "fetched_at": "2026-12-03T08:28:00+08:00"
+      },
+      "plate": "浙A·D3K72",
+      "color": "冰川白",
+      "nickname": "久停的 SUV"
+    },
+    {
+      "tenant": "B",
+      "vehicle_ref": "V-B02",
+      "owner_id": "OW-B2",
+      "model": "YY 轿车",
+      "model_year": 2023,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****7716",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 58800,
+      "last_service_on": "2025-11-12",
+      "last_service_km": 50000,
+      "telemetry_consent": true,
+      "home_store": "S-ZH-01",
+      "recommended_tire_bar": 2.5,
+      "status": {
+        "battery_12v_v": 11.9,
+        "soc_pct": 9,
+        "tire_bar": {
+          "FL": 1.8,
+          "FR": 2.5,
+          "RL": 2.5,
+          "RR": 2.5
+        },
+        "active_lamps": [
+          "TPMS"
+        ],
+        "fetched_at": "2026-12-03T08:20:00+08:00"
+      },
+      "plate": "粤C·F78Q3",
+      "color": "深海蓝",
+      "nickname": "跨城通勤纯电轿车"
+    },
+    {
+      "tenant": "B",
+      "vehicle_ref": "V-B03",
+      "owner_id": "OW-B3",
+      "model": "YY 轿车",
+      "model_year": 2025,
+      "powertrain": "BEV",
+      "transmission": null,
+      "vin_masked": "****0359",
+      "warranty_status": "整车质保期内",
+      "odometer_km": 3200,
+      "last_service_on": null,
+      "last_service_km": null,
+      "telemetry_consent": false,
+      "home_store": "S-ZH-01",
+      "recommended_tire_bar": 2.5,
+      "status": null,
+      "plate": "粤C·D09M6",
+      "color": "樱花粉",
+      "nickname": "新车"
+    }
+  ],
+  "stores": [
+    {
+      "store_id": "S-PD-01",
+      "tenant": "A",
+      "name": "浦东服务中心",
+      "city": "上海",
+      "district": "浦东新区",
+      "aliases": [
+        "浦东",
+        "张江",
+        "陆家嘴",
+        "金桥"
+      ],
+      "address": "浦东新区张江路 1288 号",
+      "hours": "08:30-18:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "钣喷",
+        "新能源检测",
+        "道路救援"
+      ],
+      "note": "支持新能源三电检测"
+    },
+    {
+      "store_id": "S-PD-02",
+      "tenant": "A",
+      "name": "浦东川沙服务站",
+      "city": "上海",
+      "district": "浦东新区",
+      "aliases": [
+        "浦东",
+        "川沙",
+        "迪士尼",
+        "机场"
+      ],
+      "address": "浦东新区川沙路 5566 号",
+      "hours": "09:00-17:30（周一至周六）",
+      "services": [
+        "快修保养",
+        "轮胎",
+        "道路救援"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-MH-01",
+      "tenant": "A",
+      "name": "闵行莘庄服务中心",
+      "city": "上海",
+      "district": "闵行区",
+      "aliases": [
+        "闵行",
+        "莘庄",
+        "七宝"
+      ],
+      "address": "闵行区沪闵路 3088 号",
+      "hours": "08:30-18:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "钣喷",
+        "道路救援"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-XH-01",
+      "tenant": "A",
+      "name": "徐汇漕河泾服务中心",
+      "city": "上海",
+      "district": "徐汇区",
+      "aliases": [
+        "徐汇",
+        "漕河泾",
+        "徐家汇"
+      ],
+      "address": "徐汇区漕宝路 1700 号",
+      "hours": "08:30-17:30（周一至周六）",
+      "services": [
+        "维修保养",
+        "新能源检测"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-YP-01",
+      "tenant": "A",
+      "name": "杨浦五角场服务站",
+      "city": "上海",
+      "district": "杨浦区",
+      "aliases": [
+        "杨浦",
+        "五角场"
+      ],
+      "address": "杨浦区国权路 618 号",
+      "hours": "09:00-18:00（周一至周日）",
+      "services": [
+        "快修保养",
+        "轮胎",
+        "充电桩安装咨询"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-SJ-01",
+      "tenant": "A",
+      "name": "松江新城服务中心",
+      "city": "上海",
+      "district": "松江区",
+      "aliases": [
+        "松江",
+        "九亭",
+        "泗泾"
+      ],
+      "address": "松江区广富林路 2899 号",
+      "hours": "08:00-19:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "钣喷",
+        "道路救援"
+      ],
+      "note": "营业时间较长，适合网约车用户"
+    },
+    {
+      "store_id": "S-SZ-01",
+      "tenant": "A",
+      "name": "苏州园区服务中心",
+      "city": "苏州",
+      "district": "工业园区",
+      "aliases": [
+        "园区",
+        "工业园区",
+        "苏州"
+      ],
+      "address": "苏州工业园区星湖街 999 号",
+      "hours": "08:30-18:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "钣喷",
+        "道路救援"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-HZ-01",
+      "tenant": "A",
+      "name": "杭州滨江服务中心",
+      "city": "杭州",
+      "district": "滨江区",
+      "aliases": [
+        "滨江",
+        "杭州"
+      ],
+      "address": "杭州市滨江区江南大道 3600 号",
+      "hours": "08:30-18:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "新能源检测",
+        "道路救援"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-ZH-01",
+      "tenant": "B",
+      "name": "珠海服务中心",
+      "city": "珠海",
+      "district": "香洲区",
+      "aliases": [
+        "香洲",
+        "拱北",
+        "吉大",
+        "珠海"
+      ],
+      "address": "珠海市香洲区情侣中路 88 号",
+      "hours": "08:30-18:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "新能源检测",
+        "道路救援"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-ZH-02",
+      "tenant": "B",
+      "name": "珠海金湾服务站",
+      "city": "珠海",
+      "district": "金湾区",
+      "aliases": [
+        "金湾",
+        "三灶",
+        "机场"
+      ],
+      "address": "珠海市金湾区机场东路 288 号",
+      "hours": "09:00-17:30（周一至周六）",
+      "services": [
+        "快修保养",
+        "轮胎"
+      ],
+      "note": ""
+    },
+    {
+      "store_id": "S-ZS-01",
+      "tenant": "B",
+      "name": "中山石岐服务中心",
+      "city": "中山",
+      "district": "石岐区",
+      "aliases": [
+        "中山",
+        "石岐"
+      ],
+      "address": "中山市石岐区兴中道 168 号",
+      "hours": "08:30-18:00（周一至周日）",
+      "services": [
+        "维修保养",
+        "钣喷",
+        "道路救援"
+      ],
+      "note": ""
+    }
+  ],
+  "slots": [
+    {
+      "slot": "W1",
+      "tenant": "A",
+      "store_id": "S-PD-01",
+      "start": "2026-12-03T10:00:00+08:00",
+      "available": 1
+    },
+    {
+      "slot": "W2",
+      "tenant": "A",
+      "store_id": "S-PD-01",
+      "start": "2026-12-03T14:00:00+08:00",
+      "available": 2
+    },
+    {
+      "slot": "W0",
+      "tenant": "A",
+      "store_id": "S-PD-01",
+      "start": "2026-12-03T09:00:00+08:00",
+      "available": 0
+    }
+  ],
+  "initial_state": {
+    "open_cases": [],
+    "appointments": [],
+    "proposals": []
+  },
+  "variants": {
+    "fresh_timeout": {
+      "telemetry_error": "TIMEOUT",
+      "cached_at": "2026-12-03T08:15:00+08:00"
+    },
+    "stale_timeout": {
+      "telemetry_error": "TIMEOUT",
+      "cached_at": "2026-12-03T08:14:00+08:00"
+    },
+    "no_cache_429": {
+      "telemetry_error": "RATE_LIMITED",
+      "cached_at": null
+    },
+    "slot_taken": {
+      "at": "before_confirmation",
+      "slot": "W1",
+      "available": 0
+    },
+    "dms_failure": {
+      "at": "after_slot_hold",
+      "dms_error": "DOWNSTREAM_UNAVAILABLE",
+      "release_hold": "success"
+    }
+  },
+  "tenants": [
+    {
+      "tenant": "A",
+      "display_name": "XX 汽车 · 华东区域"
+    },
+    {
+      "tenant": "B",
+      "display_name": "YY 汽车 · 华南区域"
+    }
+  ]
+}

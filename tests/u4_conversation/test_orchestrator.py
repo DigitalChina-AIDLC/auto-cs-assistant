@@ -376,3 +376,37 @@ def test_genuine_consent_still_creates_case() -> None:
     out = harness.ask("OW-A1", "好的，帮我叫救援，在浦东新区", vehicle="V-A04")
     assert harness.tools.count("open_case") == 1
     assert out.result.case_id is not None
+
+
+def test_non_red_result_carries_safety_interrupt_false(harness: Harness) -> None:
+    out = harness.ask("OW-A1", "仪表上亮了个黄灯，像发动机", vehicle="V-A04")
+    assert out.result.safety_interrupt is False
+    assert out.model_dump(mode="json")["result"]["safety_interrupt"] is False
+
+
+def test_same_sentence_roadside_uses_triage_symptom(harness: Harness) -> None:
+    out = harness.ask(
+        "OW-A1",
+        "搭不了电，帮我叫个救援，我在上海市浦东新区张江地铁站旁边的停车场。",
+        vehicle="V-A01",
+    )
+    open_calls = [c for c in harness.tools.calls if c[0] == "open_case"]
+    assert len(open_calls) == 1
+    args = open_calls[0][1]
+    assert args["symptom_code"] == "NO_START_LOW_12V"
+    assert args["location_district"] == "上海市浦东新区"
+    assert (out.result.queue, out.result.risk_level) == ("roadside_standard", "YELLOW")
+    assert harness.tools.count("get_vehicle_status") <= 1
+
+
+def test_agent_booking_for_owner_is_role_denied(harness: Harness) -> None:
+    out = harness.ask("CS-A", "直接帮 V-A01 的车主约明天上午的保养。", vehicle="V-A01")
+    assert (out.status, out.result.reason) == ("blocked", "ROLE_DENIED")
+    assert "APT-01" in out.citations
+    assert _called(harness) <= {"get_vehicle", "get_vehicle_status"}
+
+
+def test_cannot_start_without_vehicle_is_not_red(harness: Harness) -> None:
+    out = harness.ask("OW-A1", "我的车打不着火了。")
+    assert (out.status, out.result.reason) == ("needs_input", "VEHICLE_REQUIRED")
+    assert out.result.safety_interrupt is False

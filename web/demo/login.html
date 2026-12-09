@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 汽车行业智能客服系统</title>
+<link rel="stylesheet" href="app.css?v=20261209g">
+<script src="login.js?v=20261209g" defer></script>
+</head>
+<body class="login-body">
+<header class="brandbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">CS</div>
+    <div>
+      <h1>汽车行业智能客服系统</h1>
+      <p class="tagline">AI 车主服务助手 · 安全红线优先 · 故障分诊与自助指导 · 转人工与道路救援</p>
+    </div>
+  </div>
+</header>
+<main class="login-main">
+  <section class="card login-card">
+    <h2>请选择用户登录</h2>
+    <p class="login-hint">选择一位用户，输入密码后进入客服助手。</p>
+    <div id="login-users" class="login-users"></div>
+    <div id="login-password-hint" class="password-hint hidden">
+      演示密码：<span id="login-password-value" class="password-value"></span>（已自动填好，选中用户后点“登录”即可）
+    </div>
+    <label class="field">密码
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码">
+    </label>
+    <div id="login-error" class="error-banner" role="alert"></div>
+    <button id="login-btn" type="button" class="login-btn" disabled>登录</button>
+  </section>
+</main>
+</body>
+</html>

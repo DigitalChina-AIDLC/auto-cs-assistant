@@ -1,4 +1,5 @@
 autocs_conversation
+autocs_evaluator
 autocs_knowledge
 autocs_rules
 autocs_tools

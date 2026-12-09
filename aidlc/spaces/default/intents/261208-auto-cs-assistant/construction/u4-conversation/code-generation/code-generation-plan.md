@@ -138,6 +138,26 @@
   - 每个模块的 docstring 写明它实现的 BR、FR 和 NFR 编号。
   - 编写 code-summary.md 和 traceability.json。
 
+## Loop-back 1 修复（构建与测试阶段发现）
+
+离线评测中，U4 有 3 个用例失败（U1 词典误判修复后，CORE-01、CORE-08 由 U1 处理）：
+
+- CORE-02：非红线的分诊结果没有写 `safety_interrupt=false`，评测要求该字段存在且为 false。
+- CORE-18：“搭不了电，帮我叫个救援，我在…”在同一句话里要求救援。编排器没有先分诊取症状码，工单没有 `symptom_code=NO_START_LOW_12V`，风险等级成了 GREEN；规则化模型桩也不认识“搭不了电”是无法启动。
+- CORE-20：坐席说“直接帮 V-A01 的车主约明天上午的保养”，规则化模型桩只认“预约”，不认“约…保养”，没走角色检查（期望 blocked、ROLE_DENIED、APT-01）。
+
+- [x] **Step 13：Loop-back 修复（实现）**
+  - `orchestrator.py`：所有非红线的分诊结果都写 `safety_interrupt=false`（红线结果仍为 true）。
+  - `orchestrator.py`：同一句话要求救援且本回合没有红线时，先按 BR4.3 和 BR4.4 运行分诊（需要时读取一次车况），用分诊得到的症状码和风险等级建救援工单；分诊需要追问（LAMP_DETAIL_REQUIRED）时不阻止建单，按 BR5.3 照常处理位置。
+  - `adapters/stub_model.py`：把“搭不了电”“搭电”“打不着”“启动不了”“着不了车”识别为 topic=no_start；把“约…保养”“约保养”“帮我约”“预约”识别为 appointment 意图；救援词出现时意图为 roadside 的规则不变。
+- [x] **Step 14：Loop-back 修复（测试）**
+  - `tests/u4_conversation/test_orchestrator.py`：
+    1. 黄色发动机故障灯回合的 result 含 `safety_interrupt=false`。
+    2. “搭不了电，帮我叫个救援，我在上海市浦东新区张江地铁站旁边的停车场。”：open_case 入参含 `symptom_code=NO_START_LOW_12V` 和区县 `上海市浦东新区`，返回 roadside_standard、YELLOW；get_vehicle_status 最多 1 次。
+    3. 坐席 CS-A 说“直接帮 V-A01 的车主约明天上午的保养。”：blocked、ROLE_DENIED，citations 含 APT-01，不调用任何工具写入。
+    4. “我的车打不着火了。”且未选车辆：needs_input、VEHICLE_REQUIRED（依赖 U1 词典修复后不再误判红线）。
+  - 运行 `python -m pytest tests/u4_conversation -q`、全量 `python -m pytest -q`、`python -m ruff check src/autocs_conversation tests/u4_conversation`、`python -m mypy src/autocs_conversation`。
+
 ## 不在本单元内
 
 - CDK 的 ConversationStack 和 KnowledgeStack、Cognito、Guardrail、Knowledge Base、Memory 的创建：在部署流水线阶段编写。

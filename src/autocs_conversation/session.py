@@ -59,6 +59,8 @@ class SessionMemory:
                 "pending_offer": None,
                 "last_risk": None,
                 "last_symptom_code": None,
+                "awaiting_location": False,
+                "awaiting_store": False,
                 "clarify_turns": 0,
             }
         )

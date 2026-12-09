@@ -16,16 +16,16 @@
 
 ## 实现步骤
 
-- [x] **Step 1：项目结构与配置**
+- [ ] **Step 1：项目结构与配置**
   - 在仓库根目录新建 `pyproject.toml`：项目名 `autocs`，要求 Python 3.12 及以上，依赖 `pydantic>=2.7,<3`，开发依赖 `pytest>=8`、`ruff>=0.5`、`mypy>=1.10`。
   - 包路径采用 src 布局：`src/autocs_rules/`，包含 `__init__.py` 和 `py.typed`。`data/*.json` 声明为包数据。
   - 在 `pyproject.toml` 中配置 ruff（line-length 100）和 mypy（strict）。
   - 依据：tech-stack-decisions.md；对应 FR9.3。
-- [x] **Step 2：测试运行器**
+- [ ] **Step 2：测试运行器**
   - 在 `pyproject.toml` 中配置 pytest：`testpaths=["tests"]`，`pythonpath=["src"]`。
   - 新建 `tests/u1_domain_rules/__init__.py` 和 `tests/u1_domain_rules/conftest.py`，conftest 提供已加载 RuleSet 和词典的 fixture。
   - 本单元的测试命令为 `python -m pytest tests/u1_domain_rules -q`，记录在 unit-test-instructions.md。
-- [x] **Step 3：数据模型与规则数据（实现）**
+- [ ] **Step 3：数据模型与规则数据（实现）**
   - `src/autocs_rules/models.py`：用 pydantic 定义 entities.md 中的全部实体，每个实体使用 `frozen=True`：
     - RuleSet、LampEntry、RedLineLexicon、LexiconEntry
     - ActorContext、AccessDecision
@@ -46,7 +46,7 @@
     - ACCIDENT_INJURY：组合条目为“撞/事故/追尾”加“受伤/流血/伤人”
   - `src/autocs_rules/loader.py`：`load_rules(path=None)` 和 `load_lexicon(path=None)` 默认读取包内数据文件。文件缺失、JSON 无法解析、缺字段、同一症状码出现在多个等级、词典没有覆盖全部 RED 症状码，这些情况都抛出 `RulesLoadError`（BR1.1，NFR8.2）。
   - 依据：BR1.1 至 BR1.3、NFR1.1；对应 FR9.3、FR2.1。
-- [x] **Step 4：数据模型与规则数据（测试）**
+- [ ] **Step 4：数据模型与规则数据（测试）**
   - `tests/u1_domain_rules/test_loader.py`，包含以下测试：
     1. 加载成功后，版本为 CS-DEC-V1，阈值为 11.8、0.75、15、3。
     2. 包内 business_rules.json 与资料原文件逐字节一致；资料文件不存在时跳过此测试。
@@ -56,7 +56,7 @@
     6. 词典缺少某个 RED 症状码时抛出 RulesLoadError。
     7. 词典中每个 RED 症状码都同时有单词条目和组合条目。
   - 运行 `python -m pytest tests/u1_domain_rules -q`。
-- [x] **Step 5：业务逻辑（实现）**
+- [ ] **Step 5：业务逻辑（实现）**
   - `src/autocs_rules/access.py`：
     - `build_actor_context(actor_id, registry)`：registry 由调用方传入，即 U2 夹具中的 actors 列表；身份未知时抛出 `UnknownActorError`（BR2.1）。
     - `check_vehicle_access(actor, vehicle)`：vehicle 为 None 表示车辆不存在；无权访问时统一返回 NOT_ACCESSIBLE（BR2.2、BR2.3）。
@@ -78,7 +78,7 @@
   - `src/autocs_rules/routes.py`：`ROUTE_OUTCOMES` 对照表，以及 `route_outcome(route)`（BR6.1、BR6.2）。
   - `src/autocs_rules/__init__.py`：导出以上公共接口。
   - 依据：BR2 至 BR6；对应 FR1.1、FR1.4、FR2.1、FR2.2、FR3.1 至 FR3.3、FR4.1、FR7.1 至 FR7.3。
-- [x] **Step 6：业务逻辑（测试）**
+- [ ] **Step 6：业务逻辑（测试）**
   - `tests/u1_domain_rules/test_access.py`：
     - 未知身份被拒绝。
     - 车主访问本人车辆时允许。
@@ -112,9 +112,22 @@
     - 服务边界返回 blocked、SERVICE_BOUNDARY、APPOINTMENT_OFFERED、CSR-04。
   - `tests/u1_domain_rules/test_determinism.py`：同一输入运行 3 次，结果相同（NFR2.1）。
   - 运行 `python -m pytest tests/u1_domain_rules -q`，以及 `python -m ruff check src/autocs_rules tests/u1_domain_rules` 和 `python -m mypy src/autocs_rules`。
-- [x] **Step 7：文档与追溯**
+- [ ] **Step 7：文档与追溯**
   - 在每个模块的 docstring 中注明它实现的 BR 编号。
   - 在 code-summary.md 中记录文件清单、实现决定和测试结果，并编写 traceability.json。
+
+## Loop-back 1 修复（构建与测试阶段发现）
+
+离线评测中，车主说“打不着火”“我的车打不着火了”被红线词典判为 SMOKE_FIRE：词条“着火”按子串匹配，命中了“打不着火”里的“着火”（CORE-01、CORE-08）。这会把普通的无法启动误升级为红线。
+
+- [x] **Step 8：红线词典排除短语（实现）**
+  - `src/autocs_rules/models.py` 的 `LexiconEntry` 增加可选字段 `exclude_terms`（默认空）。
+  - `src/autocs_rules/safety.py` 的词典匹配：先把原文中出现的排除短语替换掉，再做 `any_terms` 和 `all_of_groups` 的匹配。
+  - `src/autocs_rules/data/redline_lexicon.json` 的 SMOKE_FIRE 词条加入排除短语：“打不着火”“打不着”“点不着火”“着不了火”“打着火”“点着火”“着车”“不着火”；词典版本升为 `RL-LEX-V2`。
+- [x] **Step 9：红线词典排除短语（测试）**
+  - 新增回归：“早上打不着火，按启动键没反应”“我的车打不着火了”“点不着火”不命中红线。
+  - 保留真实起火的命中：“车着火了”“发动机舱着火”“打不着火，而且车头冒烟”“着火了快救命”仍判为 SMOKE_FIRE。
+  - 运行 `python -m pytest tests/u1_domain_rules -q`、全量 `python -m pytest -q`、`python -m ruff check src/autocs_rules tests/u1_domain_rules`、`python -m mypy src/autocs_rules`。
 
 ## 不在本单元内
 

@@ -51,6 +51,8 @@ class ConversationConfig:
     knowledge_base_id: str = ""
     log_group: str = ""
     m2m_token_url: str = ""
+    # AgentCore Gateway 把工具名改为“目标名___工具名”，部署时设为“autocs-tools___”。
+    gateway_tool_prefix: str = ""
 
 
 def load_config(environ: Mapping[str, str] | None = None) -> ConversationConfig:
@@ -74,5 +76,6 @@ def load_config(environ: Mapping[str, str] | None = None) -> ConversationConfig:
         context_transport=transport,  # type: ignore[arg-type]
         guardrail_version=env.get("AUTOCS_GUARDRAIL_VERSION", "DRAFT"),
         m2m_token_url=env.get("AUTOCS_M2M_TOKEN_URL", ""),
+        gateway_tool_prefix=env.get("AUTOCS_GATEWAY_TOOL_PREFIX", ""),
         **values,
     )

@@ -45,7 +45,17 @@ def _first(text: str, table: tuple[tuple[tuple[str, ...], str], ...]) -> str | N
 
 
 def _topic(text: str) -> str | None:
-    if any(word in text for word in ("无法启动", "打不着", "启动不了", "点不着", "不能启动")):
+    no_start = (
+        "无法启动",
+        "打不着",
+        "启动不了",
+        "点不着",
+        "不能启动",
+        "搭不了电",
+        "搭电",
+        "着不了车",
+    )
+    if any(word in text for word in no_start):
         return "no_start"
     if any(word in text for word in ("电瓶", "亏电", "蓄电池")):
         return "battery"
@@ -77,7 +87,7 @@ def _intent(text: str, pending: bool) -> str:
         return "private_request"
     if any(word in text for word in ("费用", "多少钱", "保修", "赔偿", "维修费")):
         return "service_boundary"
-    if "预约" in text:
+    if "预约" in text or "约保养" in text or "帮我约" in text or re.search(r"约.*保养", text):
         return "appointment"
     if any(word in text for word in ("人工", "转接", "坐席")):
         return "handoff"

@@ -15,8 +15,10 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
+from autocs_conversation.followup import FOLLOWUP_TEXT
 from autocs_conversation.models import ResultPayload
 from autocs_conversation.ports import PortUnavailable, ReplyModelPort
 from autocs_rules import FORBIDDEN_RED_PHRASES, mask_text
@@ -89,6 +91,7 @@ _STATIC_TEXT = {
     "appointment_unavailable": "预约功能本期暂未开放，建议您到店检测，或转人工处理。",
     "upstream_unavailable": "系统暂时无法完成处理，请稍后重试，或转人工处理。",
     "chitchat": "您好，我是汽车客服助手，可以排查故障、转人工或登记道路救援，请描述您遇到的问题。",
+    **FOLLOWUP_TEXT,
 }
 
 
@@ -102,6 +105,7 @@ class ReplyContext:
     safety_prefix: bool = False
     repeat_hint: bool = False
     topic: str | None = None
+    text: str | None = None  # 编排器已生成的答复正文（例如门店列表），优先使用
 
 
 @dataclass(frozen=True)
@@ -112,8 +116,11 @@ class ComposedReply:
 
 
 class ReplyComposer:
-    def __init__(self, model: ReplyModelPort | None = None) -> None:
+    def __init__(self, model: ReplyModelPort | None = None, *, full_polish: bool = False) -> None:
         self._model = model
+        # full_polish：非红线回合由模型改写整段答复（不只是“下一步”一句），
+        # 改写结果必须保留原文的全部数字、风险等级，且不新增数字，否则用原文。
+        self._full_polish = full_polish
 
     def compose(self, ctx: ReplyContext) -> ComposedReply:
         if ctx.route == "redline":
@@ -128,6 +135,12 @@ class ReplyComposer:
         return ComposedReply(mask_text(text), code, model_used)
 
     def _draft(self, ctx: ReplyContext) -> tuple[str, bool]:
+        if ctx.text is not None:
+            return ctx.text, False
+        if self._full_polish and not ctx.red_context and self._model is not None:
+            polished = self._full_polish_draft(ctx)
+            if polished is not None:
+                return polished
         if ctx.route == "roadside_offer":
             return "需要我为您登记道路救援吗？如需要，请告诉我您所在的区县。", False
         if ctx.route in _STATIC_TEXT:
@@ -167,6 +180,23 @@ class ReplyComposer:
             if payload.risk_level == "RED":
                 text += "救援到达前请留在安全位置并保持双闪开启。"
         return text
+
+    def _full_polish_draft(self, ctx: ReplyContext) -> tuple[str, bool] | None:
+        if ctx.route in TRIAGE_ROUTES and ctx.payload.case_id is None:
+            draft = f"{self._head(ctx)}下一步：{self._next_step(ctx)}"
+            suffix = DISCLAIMER
+        elif ctx.route.startswith("followup_") and ctx.route != "followup_thanks":
+            draft, suffix = _STATIC_TEXT[ctx.route], ""
+        else:
+            return None
+        assert self._model is not None
+        try:
+            rewritten = self._model.compose(draft).strip()
+        except PortUnavailable:
+            rewritten = ""
+        if _keeps_facts(draft, rewritten):
+            return f"{rewritten}{suffix}", True
+        return f"{draft}{suffix}", False
 
     def _triage_text(self, ctx: ReplyContext) -> tuple[str, bool]:
         payload = ctx.payload
@@ -230,6 +260,36 @@ class ReplyComposer:
 
 def _has_forbidden(text: str) -> bool:
     return any(phrase in text for phrase in FORBIDDEN_RED_PHRASES)
+
+
+_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
+_RISK_WORDS = ("红色", "黄色", "绿色", "暂未判定")
+
+
+def _numbers(text: str) -> set[float]:
+    """按数值比较（“08:28”写成“8点28分”也算保留）。"""
+    return {float(n) for n in _NUMBER_RE.findall(text)}
+
+
+def _keeps_facts(draft: str, rewritten: str) -> bool:
+    """改写不能丢数字、不能新增数字、不能改风险等级、不能加禁用短语或“已登记”。"""
+    if not rewritten or len(rewritten) > max(MAX_REWRITE_CHARS, len(draft) * 2):
+        return False
+    if _numbers(draft) != _numbers(rewritten):
+        return False
+    for word in _RISK_WORDS:
+        if (word in draft) != (word in rewritten):
+            return False
+    if _has_forbidden(rewritten) or ("已为您登记" in rewritten and "已为您登记" not in draft):
+        return False
+    # 不允许改写时凭空加上安抚性的结论
+    for claim in _NEW_CLAIMS:
+        if claim in rewritten and claim not in draft:
+            return False
+    return True
+
+
+_NEW_CLAIMS = ("可以开", "能开", "没问题", "不影响", "放心", "不严重", "没事", "安全的")
 
 
 def _acceptable(text: str, *, has_receipt: bool) -> bool:

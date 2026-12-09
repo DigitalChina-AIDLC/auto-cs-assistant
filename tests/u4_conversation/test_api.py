@@ -48,6 +48,17 @@ def test_inprocess_requires_known_actor_header() -> None:
     assert client.post("/chat", json=BODY, headers={"X-Autocs-Actor": "nobody"}).status_code == 401
 
 
+def test_create_app_without_public_check_keeps_every_path_behind_login() -> None:
+    """U6 回归（NFR4.2）：不传 public_check 时，只有 /ping 免登录，其余路径都要求身份头。"""
+    client = TestClient(
+        create_app(Harness().orchestrator, HeaderAuthenticator(load_fixture().actors))
+    )
+    assert client.get("/ping").status_code == 200
+    for path in ("/", "/index.html", "/app.js", "/chat", "/invocations"):
+        assert client.get(path).status_code == 401
+    assert client.post("/chat", json=BODY).status_code == 401
+
+
 @dataclass
 class _Key:
     key: Any

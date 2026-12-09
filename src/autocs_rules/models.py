@@ -89,11 +89,13 @@ class LexiconEntry(_Frozen):
     """一个红线症状码的匹配规则。
 
     all_of_groups 中每个子列表各命中一个词才算命中（例如 [["红"], ["油壶", "机油"]]）。
+    exclude_terms 是排除短语：匹配前先从文本中去掉（例如 SMOKE_FIRE 的“打不着火”）。
     """
 
     symptom_code: str = Field(min_length=1)
     any_terms: tuple[str, ...] = ()
     all_of_groups: tuple[tuple[str, ...], ...] = ()
+    exclude_terms: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _check_not_empty(self) -> LexiconEntry:

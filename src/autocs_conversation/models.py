@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from autocs_rules import ActorContext, SafetySlots
 from autocs_rules.models import LampName, RiskLevel, Wheel
@@ -161,6 +161,22 @@ class IntentFrame(_Strict):
     has_location: bool = False
     steps_tried: list[str] = Field(default_factory=list)
 
+    @model_validator(mode="before")
+    @classmethod
+    def _null_to_default(cls, data: Any) -> Any:
+        """部分模型（如 Amazon Nova）对“没有”的字段输出 null：列表和布尔字段按默认值处理。
+
+        redline_suspected 为 null 时取 False 不会漏判红线：红线词典和槽位规则在模型之外照常执行。
+        """
+        if isinstance(data, dict):
+            data = dict(data)
+            if data.get("steps_tried") is None:
+                data["steps_tried"] = []
+            for name in ("redline_suspected", "has_location"):
+                if name in data and data[name] is None:
+                    data[name] = False
+        return data
+
     def to_safety_slots(self) -> SafetySlots:
         return SafetySlots(
             lamp_color=self.lamp_color,
@@ -186,6 +202,8 @@ class Session(_Strict):
     pending_offer: Literal["ROADSIDE_OFFERED"] | None = None
     last_risk: RiskLevel | None = None
     last_symptom_code: str | None = None
+    awaiting_location: bool = False
+    awaiting_store: bool = False
     expires_at: datetime
 
 

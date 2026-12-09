@@ -197,12 +197,14 @@ class McpGatewayTools:
         *,
         transport: str = "meta",
         caller: McpCaller = mcp_caller,
+        tool_prefix: str = "",
     ) -> None:
         self._url = url
         self._m2m = m2m
         self._signer = signer
         self._transport = transport
         self._caller = caller
+        self._prefix = tool_prefix
 
     def call(self, tool: str, args: dict[str, Any], context: ToolContext) -> ToolResult:
         try:
@@ -213,7 +215,9 @@ class McpGatewayTools:
                 headers[CONTEXT_HEADER] = token
             else:
                 meta[CONTEXT_META_KEY] = token
-            raw = self._caller(self._url, tool, args, headers, meta, TOOL_TIMEOUT_SECONDS)
+            raw = self._caller(
+                self._url, self._prefix + tool, args, headers, meta, TOOL_TIMEOUT_SECONDS
+            )
         except Exception as exc:
             raise PortUnavailable(f"工具调用失败：{type(exc).__name__}") from exc
         if raw.is_error:
@@ -495,6 +499,7 @@ def build_deployed_app(config: ConversationConfig, create_app: Callable[..., Any
         ),
         ContextTokenSigner(signing.get),
         transport=config.context_transport,
+        tool_prefix=config.gateway_tool_prefix,
     )
     orchestrator = ConversationOrchestrator(
         tools=tools,

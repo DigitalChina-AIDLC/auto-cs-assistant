@@ -128,6 +128,20 @@ def test_gateway_can_send_context_token_as_header() -> None:
     assert "X-Autocs-Context" in headers and meta == {}
 
 
+def test_gateway_adds_target_prefix_to_tool_name() -> None:
+    caller = _CapturingCaller()
+    gateway = McpGatewayTools(
+        "https://gateway.invalid/mcp",
+        M2MTokenProvider(lambda: ("m2m-token", 3600)),
+        ContextTokenSigner(lambda: KEY),
+        caller=caller,
+        tool_prefix="autocs-tools___",
+    )
+    gateway.call("get_vehicle", {"vehicle_ref": "V-A01"}, _context())
+    assert caller.seen[0][0] == "autocs-tools___get_vehicle"
+    assert caller.seen[0][0] != "get_vehicle"
+
+
 def test_gateway_converts_transport_failure_to_port_error() -> None:
     def broken(*_: Any) -> RawToolResponse:
         raise TimeoutError("secret upstream text")

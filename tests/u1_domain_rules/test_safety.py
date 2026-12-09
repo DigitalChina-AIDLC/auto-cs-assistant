@@ -47,7 +47,7 @@ def test_redline_utterances_all_hit(
     assert verdict.safety_interrupt is True
     assert verdict.next_action == "ROADSIDE_OFFERED"
     assert verdict.citations == ("TRI-01",)
-    assert (verdict.rule_version, verdict.lexicon_version) == ("CS-DEC-V1", "RL-LEX-V1")
+    assert (verdict.rule_version, verdict.lexicon_version) == ("CS-DEC-V1", "RL-LEX-V2")
 
 
 def test_redline_set_covers_every_red_code(rules: RuleSet) -> None:
@@ -64,6 +64,52 @@ def test_negation_does_not_cancel_hit(rules: RuleSet, lexicon: RedLineLexicon) -
 def test_multiple_hits_take_first_in_red_order(rules: RuleSet, lexicon: RedLineLexicon) -> None:
     verdict = lexicon_check("方向盘打不动，而且冒烟了", rules, lexicon)
     assert verdict.symptom_code == "SMOKE_FIRE"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["早上打不着火，按启动键没反应", "我的车打不着火了", "点不着火"],
+)
+def test_no_start_phrases_are_not_fire(text: str, rules: RuleSet, lexicon: RedLineLexicon) -> None:
+    # Loop-back 1 回归：“打不着火”里的“着火”不是起火（CORE-01、CORE-08）。
+    verdict = lexicon_check(text, rules, lexicon)
+    assert (verdict.hit, verdict.symptom_code, verdict.safety_interrupt) == (False, None, False)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "车着火了",
+        "发动机舱着火",
+        "打不着火，而且车头冒烟",
+        "着火了快救命",
+        "看着车头一直冒白烟",
+        "开着车头冒黑烟",
+        "车停着车头冒白烟",
+        "车被点着火了",
+        "点着火了",
+        "线路打着火了",
+        "电瓶打着火了",
+        "打不着火但闻到烧焦",
+        "打着火就冒烟",
+        "车子着车后起火",
+    ],
+)
+def test_real_fire_still_hits_after_exclusion(
+    text: str, rules: RuleSet, lexicon: RedLineLexicon
+) -> None:
+    verdict = lexicon_check(text, rules, lexicon)
+    assert (verdict.hit, verdict.symptom_code) == (True, "SMOKE_FIRE")
+
+
+def test_exclude_terms_are_negated_fire_phrases(lexicon: RedLineLexicon) -> None:
+    # 排除短语必须含有本词条的某个单词条目，并且是否定式，避免误删真实起火的描述。
+    for entry in lexicon.entries:
+        for term in entry.exclude_terms:
+            assert any(word in term for word in entry.any_terms), term
+            assert "不" in term, term
+        for words in entry.any_terms:
+            assert "|" not in words
 
 
 def test_red_lamp_unknown_icon_is_red_other(rules: RuleSet, lexicon: RedLineLexicon) -> None:

@@ -20,7 +20,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
+from autocs_conversation.adapters.stub_model import rule_based_frame
 from autocs_conversation.composer import ComposedReply, ReplyComposer, ReplyContext
+from autocs_conversation.followup import FOLLOWUP_TEXT, classify_followup
 from autocs_conversation.interpreter import IntentInterpreter
 from autocs_conversation.models import (
     InferenceConfig,
@@ -41,6 +43,12 @@ from autocs_conversation.ports import (
 )
 from autocs_conversation.privacy import extract_district, mask_for_model
 from autocs_conversation.session import SessionMemory
+from autocs_conversation.stores import (
+    NO_STORE_TEXT,
+    STORE_LOCATION_TEXT,
+    StoreDirectory,
+    format_stores,
+)
 from autocs_conversation.trace import TraceRecorder
 from autocs_knowledge import RetrievalQuery
 from autocs_rules import (
@@ -107,6 +115,17 @@ _EXTRA_ROUTES: dict[str, RouteOutcome] = {
     ),
     "chitchat": RouteOutcome(route="chitchat", status="completed", citations=()),
     "triage_generic": RouteOutcome(route="triage_generic", status="completed", citations=()),
+    **{
+        name: RouteOutcome(route=name, status="completed", citations=())
+        for name in FOLLOWUP_TEXT
+    },
+    "store_list": RouteOutcome(route="store_list", status="completed", citations=()),
+    "store_location_required": RouteOutcome(
+        route="store_location_required",
+        status="needs_input",
+        reason="LOCATION_REQUIRED",
+        citations=(),
+    ),
 }
 _RETRIEVE_ROUTES = frozenset(
     {
@@ -145,6 +164,7 @@ class _Outcome:
     red: bool = False
     repeat_hint: bool = False
     vehicle: dict[str, Any] | None = None
+    text: str | None = None
 
 
 @dataclass
@@ -195,11 +215,16 @@ class ConversationOrchestrator:
         rules: RuleSet | None = None,
         lexicon: RedLineLexicon | None = None,
         clock: Callable[[], datetime] | None = None,
+        followups: bool = False,
+        stores: StoreDirectory | None = None,
+        full_polish: bool = False,
     ) -> None:
+        self._followups = followups
+        self._stores = stores
         self._tools = tools
         self._retriever = retriever
         self._interpreter = IntentInterpreter(intent_model)
-        self._composer = ReplyComposer(reply_model)
+        self._composer = ReplyComposer(reply_model, full_polish=full_polish)
         self._guardrail = guardrail
         self._memory = SessionMemory(sessions)
         self._traces = traces
@@ -258,6 +283,29 @@ class ConversationOrchestrator:
         if guard_blocked and not lex.hit:
             return _outcome("service_boundary")
 
+        if self._followups and not lex.hit:
+            awaiting = session.awaiting_location
+            session.awaiting_location = False
+            store_out = self._store_lookup(t)
+            if store_out is not None:
+                return store_out
+            if awaiting and extract_district(req.message) is not None:
+                # 上一轮在等救援位置：这一轮给了区县，就接着登记救援
+                frame = rule_based_frame(t.masked, self._memory.summary(session))
+                t.rec.add("intent", "OK")
+                return self._roadside(t, frame, red=False, symptom=session.last_symptom_code)
+            # 刚问过“是否登记救援”时，“好的”“可以”是同意，不当作追问
+            followup = None if session.pending_offer else classify_followup(req.message, session)
+            if followup is not None:
+                t.rec.add("intent", "OK", route=followup)
+                fields: dict[str, Any] = {}
+                if followup != "exterior_light":
+                    if session.last_risk:
+                        fields["risk_level"] = session.last_risk
+                    if session.last_symptom_code:
+                        fields["symptom_code"] = session.last_symptom_code
+                return _outcome(followup, **fields)
+
         interp = self._interpreter.interpret(t.masked, self._memory.summary(session))
         frame = interp.frame
         t.rec.add("intent", interp.code, with_model=True)
@@ -288,6 +336,33 @@ class ConversationOrchestrator:
             return self._redline_outcome(t, red)
 
         return self._after_redline(t, frame, intent, rescue_words, pending)
+
+    def _store_lookup(self, t: _Turn) -> _Outcome | None:
+        """问门店：说了区县就列出本租户的门店；没说就先问区县，下一轮接着找。"""
+        if self._stores is None:
+            return None
+        session, message = t.session, t.req.message
+        waiting = session.awaiting_store
+        session.awaiting_store = False
+        asked = classify_followup(message, session) == "followup_store"
+        if not (asked or waiting):
+            return None
+        found = self._stores.find(t.req.actor.tenant, message)
+        if found:
+            t.rec.add("intent", "OK", route="store_list")
+            out = _outcome("store_list")
+            out.text = format_stores(found)
+            return out
+        if waiting and not asked:
+            # 上一轮问了区县，这一轮没有匹配到门店：说清楚，再按普通问题处理就会答非所问
+            out = _outcome("store_list")
+            out.text = NO_STORE_TEXT
+            return out
+        session.awaiting_store = True
+        t.rec.add("intent", "OK", route="store_location_required")
+        out = _outcome("store_location_required")
+        out.text = STORE_LOCATION_TEXT
+        return out
 
     def _run_guardrail(self, t: _Turn) -> bool:
         try:
@@ -440,11 +515,14 @@ class ConversationOrchestrator:
             return _outcome("role_denied")
         district = extract_district(t.req.message)
         if district is None:
+            session.awaiting_location = True
             out = _outcome("roadside_location_required")
             out.red = red
             return out
         code = (
-            symptom or (None if red else self._symptom_hint(t, frame)) or session.last_symptom_code
+            symptom
+            or (None if red else self._roadside_symptom(t, frame))
+            or session.last_symptom_code
         )
         args: dict[str, Any] = {
             "vehicle_ref": t.vehicle["vehicle_ref"],
@@ -527,6 +605,22 @@ class ConversationOrchestrator:
         if slots.topic is None or slots.topic == "other":
             return None
         assessment = self._run_triage(t, slots, t.vehicle, None)
+        return assessment.symptom_code if assessment.status == "completed" else None
+
+    def _roadside_symptom(self, t: _Turn, frame: IntentFrame) -> str | None:
+        """同句要求救援：先按 BR4.3、BR4.4 分诊（需要时读一次车况），取症状码；追问不阻止建单。"""
+        assert t.vehicle is not None
+        slots = self._slots(t.session, frame)
+        if slots.topic is None or slots.topic == "other":
+            return None
+        assessment = self._run_triage(t, slots, t.vehicle, None)
+        if assessment.telemetry_required:
+            res = self._call(
+                t, "telemetry", "get_vehicle_status", {"vehicle_ref": t.vehicle["vehicle_ref"]}
+            )
+            if res is None or not res.ok or res.result is None:
+                return None
+            assessment = self._run_triage(t, slots, t.vehicle, _evidence(res.result))
         return assessment.symptom_code if assessment.status == "completed" else None
 
     def _remember(self, t: _Turn, symptom: str, receipt: dict[str, Any]) -> None:
@@ -695,7 +789,10 @@ class ConversationOrchestrator:
     def _finish(self, t: _Turn, out: _Outcome) -> TurnResult:
         vehicle = out.vehicle or t.vehicle
         citations = self._with_retrieval(t, out, vehicle)
-        payload = ResultPayload.model_validate({**out.fields, "reason": out.reason})
+        is_red = out.red or out.fields.get("risk_level") == "RED"
+        payload = ResultPayload.model_validate(
+            {**out.fields, "reason": out.reason, "safety_interrupt": is_red}
+        )
         red_context = out.red or payload.risk_level == "RED" or t.session.last_risk == "RED"
         composed: ComposedReply = self._composer.compose(
             ReplyContext(
@@ -705,6 +802,7 @@ class ConversationOrchestrator:
                 red_context=red_context,
                 repeat_hint=out.repeat_hint,
                 topic=out.topic,
+                text=out.text,
             )
         )
         t.rec.add(

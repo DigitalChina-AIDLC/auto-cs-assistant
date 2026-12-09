@@ -9,6 +9,7 @@ BR5.1（在线模式缺配置时退出码 2，不降级为离线）、NFR3.1（�
 from __future__ import annotations
 
 import argparse
+import os
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -71,6 +72,10 @@ def main(
         args = build_parser().parse_args(argv)
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else EXIT_ERROR
+    if (os.environ if environ is None else environ).get("AUTOCS_FIXTURE", "").strip():
+        # 黄金数据集只对应 cs_ops_v1.json；演示夹具会让期望值失效。
+        _say("错误：评测时不能设置 AUTOCS_FIXTURE（演示夹具与黄金数据集不对应）")
+        return EXIT_ERROR
     run_id = make_run_id()
     out_dir = Path(args.out) if args.out else Path("eval-out") / run_id
     try:

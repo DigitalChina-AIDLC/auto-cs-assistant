@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
@@ -35,6 +36,9 @@ from autocs_tools.ports import (
 )
 
 FIXTURE_FILE: Final = "cs_ops_v1.json"
+DEMO_FIXTURE_FILE: Final = "cs_demo_v1.json"
+FIXTURE_ENV: Final = "AUTOCS_FIXTURE"
+FIXTURE_CHOICES: Final[Mapping[str, str]] = {"": FIXTURE_FILE, "demo": DEMO_FIXTURE_FILE}
 KNOWN_VARIANTS: Final[frozenset[str]] = frozenset(
     {"fresh_timeout", "stale_timeout", "no_cache_429", "slot_taken", "dms_failure"}
 )
@@ -87,10 +91,22 @@ def _parse_vehicle(raw: Mapping[str, Any]) -> tuple[Vehicle, RawTelemetry | None
     return vehicle, None if status is None else RawTelemetry.model_validate(status)
 
 
-@lru_cache(maxsize=1)
 def load_fixture() -> FixtureData:
-    """加载包内 data/cs_ops_v1.json；数据不合法时抛出 FixtureError。"""
-    text = resources.files("autocs_tools").joinpath("data", FIXTURE_FILE).read_text("utf-8")
+    """加载夹具；默认 data/cs_ops_v1.json（与资料包“业务样本.json”逐字节一致，评测器会校验）。
+
+    环境变量 AUTOCS_FIXTURE=demo 时改用 data/cs_demo_v1.json：在原有身份和车辆之外，补充了带画像的
+    演示用户和车辆，只给 workshop 演示机使用，评测和测试都不设置它。
+    """
+    choice = os.environ.get(FIXTURE_ENV, "").strip()
+    if choice not in FIXTURE_CHOICES:
+        raise FixtureError(f"{FIXTURE_ENV} 只能是 {', '.join(sorted(FIXTURE_CHOICES))} 或不设置")
+    return load_fixture_file(FIXTURE_CHOICES[choice])
+
+
+@lru_cache(maxsize=4)
+def load_fixture_file(name: str) -> FixtureData:
+    """加载包内 data/<name>；数据不合法时抛出 FixtureError。"""
+    text = resources.files("autocs_tools").joinpath("data", name).read_text("utf-8")
     try:
         raw = json.loads(text)
         parsed = [_parse_vehicle(item) for item in raw["vehicles"]]
@@ -103,7 +119,7 @@ def load_fixture() -> FixtureData:
             variants=dict(raw["variants"]),
         )
     except (KeyError, TypeError, ValueError) as exc:
-        raise FixtureError(f"夹具文件 {FIXTURE_FILE} 不合法：{exc}") from exc
+        raise FixtureError(f"夹具文件 {name} 不合法：{exc}") from exc
 
 
 class FixtureVehicleRecords:

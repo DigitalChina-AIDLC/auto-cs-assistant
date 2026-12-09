@@ -40,3 +40,11 @@
 - 区县以下位置的截断按关键词实现，可能漏掉少见的写法；工单入参始终只用 `extract_district` 的结果。
 - Gateway 是否转发 `_meta.autocs_context`、是否改用 IAM 授权，在 dev 环境验证后再定。
 - `src/autocs.egg-info/` 由 pip 在安装时改写。
+
+## Loop-back 1
+
+- 分诊结果总是写入 `safety_interrupt`：红线结果（含 redline_roadside）为 true，其余为 false。
+- 同一句话要求救援时，`_roadside_symptom` 先做本回合分诊，取症状码再登记救援。
+- 规则化模型桩补关键词：搭不了电、搭电、着不了车识别为 no_start；约保养、帮我约、约…保养识别为 appointment。
+- 全量测试 380 个通过，离线评测 20/20。
+- 评审的一个 Major 未修复：同句要求救援、车况读到红色故障灯时，分诊为 RED，但工单按非红线登记，`safety_interrupt` 为 false。

@@ -8,7 +8,7 @@ actor_id 取 custom:actor_id，没有时取 username，再经 U1 build_actor_con
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from typing import Any, Protocol
 
 import anyio.to_thread
@@ -101,13 +101,20 @@ class AuthMiddleware:
         app: ASGIApp,
         authenticator: Authenticator,
         public_paths: frozenset[str] = PUBLIC_PATHS,
+        public_check: Callable[[Scope], bool] | None = None,
     ) -> None:
         self._app = app
         self._authenticator = authenticator
         self._public = public_paths
+        # U6：本地静态模式下放行静态文件请求（NFR4.2）；默认不传，行为不变。
+        self._public_check = public_check
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http" or scope["path"] in self._public:
+        if (
+            scope["type"] != "http"
+            or scope["path"] in self._public
+            or (self._public_check is not None and self._public_check(scope))
+        ):
             await self._app(scope, receive, send)
             return
         headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope["headers"]}
